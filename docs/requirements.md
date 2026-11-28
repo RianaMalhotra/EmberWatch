@@ -732,9 +732,10 @@ Only confirmed public reports are included in historical fire activity data used
     - A required field is missing.
 
 14. Rate limiting is applied as follows (**changed after Milestone 2**: implemented as 5 reports per 10 minutes per sender IP; see *Changes since Milestone 2*):
-    - Maximum **5 reports per hour per device**, identified using a browser token.
-    - Maximum **30 reports per hour per IP address**.
-    - Attempts exceeding these limits are blocked and are not stored.
+    - *Superseded (Milestone 2 original):* ~~Maximum 5 reports per hour per device, identified using a browser token.~~
+    - *Superseded (Milestone 2 original):* ~~Maximum 30 reports per hour per IP address.~~
+    - **Current:** maximum **5 reports per 10 minutes per sender IP** (configurable).
+    - Attempts exceeding the limit are blocked and are not stored.
 
 15. If the database is unavailable, the user receives an error message and no partial report is stored.
 
