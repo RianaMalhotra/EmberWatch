@@ -97,3 +97,19 @@
 
 /* P2: readable labels and prevent decorative empty badges. */
 .ew-forecast .ew-fc-hero-foot>span:empty{display:none!important}.ew-forecast .ew-fc-hero-foot>span{font-size:14px;line-height:1.4}.ew-forecast .ew-fc-days .ew-fc-similarity-label{font-size:13px;line-height:1.35;white-space:normal;letter-spacing:normal;color:#f1d4c7}.ew-forecast .ew-fc-provenance,.ew-forecast .ew-fc-hourly-note,.ew-forecast .ew-fc-fieldnote p{font-size:14px;line-height:1.6;color:#e1cfc2}.ew-forecast .ew-fc-provenance{overflow-wrap:anywhere}
+
+/* P2 retest: readable supporting copy and labels at desktop and mobile sizes. */
+.ew-forecast .ew-fc-fieldnotes-intro>p,
+.ew-forecast .ew-fc-fieldnote p,
+.ew-forecast .ew-fc-method p,
+.ew-forecast .ew-fc-side>p,
+.ew-forecast .ew-fc-warning{font-size:1rem;line-height:1.65;color:#e1cfc2}
+.ew-forecast .ew-fc-chart-heading span,
+.ew-forecast .ew-fc-hourly-labels,
+.ew-forecast .ew-fc-method>span,
+.ew-forecast .ew-fc-provenance,
+.ew-forecast .ew-fc-hourly-note{font-size:.9375rem;line-height:1.5;color:#e1cfc2}
+.ew-forecast .ew-fc-chart-heading{flex-wrap:wrap}
+.ew-forecast .ew-fc-fieldnotes-intro>p{max-width:42ch}
+.ew-forecast .ew-fc-provenance{letter-spacing:.025em;overflow-wrap:anywhere}
+@media(max-width:650px){.ew-forecast .ew-fc-provenance{padding:15px 20px}}
