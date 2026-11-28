@@ -74,7 +74,9 @@ It also removes the default table privileges from Supabase's `anon` and `authent
    ```bash
    API_DATABASE_URL='...' INGEST_DATABASE_URL='...' python scripts/check_least_privilege.py
    ```
-   Every row must say PASS. The script runs everything in a transaction it rolls back, never prints a connection string, and exits `1` if any check fails.
+   Every row must say PASS. Each check runs in its own transaction that is **always rolled back, even when the check succeeds**, so nothing is stored and it is safe to repeat. The script never prints a connection string and exits `1` if any check fails. Two notes:
+   - Use only the restricted-role strings here. If you accidentally use the owner string, the "cannot ..." rows report FAIL (the owner can do them), but nothing is changed, because those probes are rolled back too.
+   - Identity counters are not rolled back, so a later real detection, area or report id can skip a few numbers. That is harmless.
 5. In Render, set `DATABASE_URL` to the `emberwatch_api` string and redeploy. Then run `python scripts/smoke_check.py <backend url>`, send a test report, and approve it in Staff moderation.
 6. In GitHub, set the `DATABASE_URL` repository secret to the `emberwatch_ingest` string, then run the **detections** and **weather** refresh workflows by hand (Actions, Run workflow).
 7. Keep the owner connection string for yourself only: migrations and `scripts/check_migrations.py` still need it.

@@ -1,8 +1,11 @@
 """Check the least-privilege database roles from migration 20261128000000 (Sprint 7, #59).
 
 Connect as each restricted role and try what it should be able to do, and what
-it must not be able to do. Every statement runs inside a transaction that is
-rolled back at the end, so nothing is stored, even on a live database.
+it must not be able to do. Every probe runs inside its own transaction with
+``force_rollback=True``, so it is rolled back even when it succeeds and nothing
+is stored, even on a live database. (Do not use a plain ``conn.transaction()``
+here: on an idle connection Psycopg 3 makes that a top-level transaction and
+COMMITS it when the block ends normally.)
 
     API_DATABASE_URL=...    connection string for emberwatch_api
     INGEST_DATABASE_URL=... connection string for emberwatch_ingest (optional)
@@ -64,9 +67,9 @@ INGEST_DENIED = [
 
 
 def _run(conn, description, sql, params, should_succeed):
-    """Run one statement in a savepoint. Returns (status, detail)."""
+    """Run one statement, always rolled back. Returns (status, detail)."""
     try:
-        with conn.transaction():
+        with conn.transaction(force_rollback=True):
             conn.execute(sql, params)
     except errors.InsufficientPrivilege:
         return (FAIL, "refused, but it should be allowed") if should_succeed else (PASS, "refused")
@@ -85,15 +88,15 @@ def check_role(label, url, allowed, denied, extra=None):
             results.extend((label, *row) for row in extra(conn))
         for description, sql, params in denied:
             results.append((label, f"cannot {description}", *_run(conn, description, sql, params, False)))
-        conn.rollback()  # nothing above is kept
+        conn.rollback()  # belt and braces: every probe above already rolled back
     return results
 
 
 def api_report_flow(conn):
-    """The whole report life cycle the API performs, in one rolled-back transaction."""
-    rows = []
+    """The whole report life cycle the API performs, in one transaction that is always rolled back."""
+    name = "can create, review and audit a report"
     try:
-        with conn.transaction():
+        with conn.transaction(force_rollback=True):
             report_id = conn.execute(
                 "insert into public.fire_reports (latitude, longitude, location_source, observed_type, "
                 "observed_at, description, client_key) values (50, -100, 'map', 'smoke', now(), 'check', 'check') "
@@ -106,16 +109,9 @@ def api_report_flow(conn):
             conn.execute("update public.fire_reports set review_status='out', ended_at=now() where id=%s", (report_id,))
             conn.execute("insert into public.fire_report_audit(report_id,old_status,new_status,staff_id) values (%s,'unverified','verified','check')", (report_id,))
             conn.execute("select old_status from public.fire_report_audit where report_id=%s", (report_id,)).fetchall()
-            raise _Rollback()
-    except _Rollback:
-        rows.append(("can create, review and audit a report", PASS, "allowed"))
     except Exception as error:  # noqa: BLE001 - report any failure as a failed check
-        rows.append(("can create, review and audit a report", FAIL, f"unexpected {type(error).__name__}"))
-    return rows
-
-
-class _Rollback(Exception):
-    """Raised to undo the savepoint after the report flow succeeds."""
+        return [(name, FAIL, f"unexpected {type(error).__name__}")]
+    return [(name, PASS, "allowed")]
 
 
 def main():
