@@ -264,6 +264,7 @@ The requirements below are the Milestone 2 baseline. This section records signif
 | Date | Change | Why | Where it was recorded |
 | --- | --- | --- | --- |
 | Nov 2026 | **Early-Warning Simulation (story #8, scope item 5) deferred to optional stretch work; not implemented.** The simulated early-warning alerts in the Scope Statement and section 5 below are therefore out of the delivered scope. | To align with the course milestones, the team condensed seven planned sprints into four (Sprints 3–5 → Sprint 3, Sprints 6–7 → Sprint 4). The remaining sprint went to required work (integration, detection quality, security, acceptance testing, deployment, documentation). | Milestone 5 report (`milestone-submissions/`); issue #55 *"Sprint 6–7 (OPTIONAL): Historical early-warning simulation — deferred story #8"*; acceptance matrix, story #8 marked Deferred |
+| Nov 2026 (during #52 / PR #101) | **Report a Fire rate limit (story #13, criterion 14) changed to 5 reports per 10 minutes per sender IP**, identified by a salted hash of the client IP behind a trusted proxy and configurable through `REPORT_RATE_LIMIT` / `REPORT_RATE_WINDOW_MINUTES`. This replaces the Milestone 2 limits of 5 reports per hour per device (browser token) and 30 per hour per IP. | Decided in team discussion while building #52: a browser device token raised privacy concerns (another identifier stored about each reporter) and is easy to clear, so it would not keep the limit strict; a per-IP limit is harder to get around. The original hourly limit also felt too low for genuine reporters, so a shorter 10-minute window was chosen. | Team discussion during #52 (not minuted); implemented and documented in PR #101, `docs/reports.md` ("Which IP is rate-limited" and the limitation that people on a shared network share one limit) and `docs/component-interfaces.md` |
 
 ---
 
@@ -730,7 +731,7 @@ Only confirmed public reports are included in historical fire activity data used
     - Its observation time is in the future.
     - A required field is missing.
 
-14. Rate limiting is applied as follows:
+14. Rate limiting is applied as follows (**changed after Milestone 2**: implemented as 5 reports per 10 minutes per sender IP; see *Changes since Milestone 2*):
     - Maximum **5 reports per hour per device**, identified using a browser token.
     - Maximum **30 reports per hour per IP address**.
     - Attempts exceeding these limits are blocked and are not stored.
