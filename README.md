@@ -177,6 +177,10 @@ For reporting, apply `20261112000000_fire_reports.sql` and configure backend `RE
 
 Apply the relevant migrations in `supabase/migrations/` before running loaders. Use the Supabase **session pooler** connection string. See [Database setup](docs/database.md), [Deployment guide](docs/deployment-vercel-render.md), and [Integration contracts](docs/sprint4-integration-contracts.md).
 
+## Final demo and handoff
+
+See the [final demo and handoff guide](docs/final-demo-handoff.md) for a reproducible walkthrough, documentation index, known limitations and release sign-off checklist (#62).
+
 ## Tests and verification
 
 **Acceptance traceability:** [docs/acceptance-traceability.md](docs/acceptance-traceability.md) maps every acceptance criterion of the selected user stories (#2, #3, #4, #5, #6, #8, #9, #10, #12, #13) to its issue, pull request, test result and demo step, and lists the remaining gaps (#66).
