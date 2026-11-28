@@ -257,6 +257,17 @@ This is an internal project stakeholder rather than an external user whose needs
 
 ---
 
+# Changes since Milestone 2
+
+The requirements below are the Milestone 2 baseline. This section records significant scope changes made since then; everything else is unchanged. The [acceptance traceability matrix](acceptance-traceability.md) (#66) shows what is implemented for each selected story.
+
+| Date | Change | Why | Where it was recorded |
+| --- | --- | --- | --- |
+| Nov 2026 | **Early-Warning Simulation (story #8, scope item 5) deferred to optional stretch work; not implemented.** The simulated early-warning alerts in the Scope Statement and section 5 below are therefore out of the delivered scope. | To align with the course milestones, the team condensed seven planned sprints into four (Sprints 3–5 → Sprint 3, Sprints 6–7 → Sprint 4). The remaining sprint went to required work (integration, detection quality, security, acceptance testing, deployment, documentation). | Milestone 5 report (`milestone-submissions/`); issue #55 *"Sprint 6–7 (OPTIONAL): Historical early-warning simulation — deferred story #8"*; acceptance matrix, story #8 marked Deferred |
+| Nov 2026 (during #52 / PR #101) | **Report a Fire rate limit (story #13, criterion 14) changed to 5 reports per 10 minutes per sender IP**, identified by a salted hash of the client IP behind a trusted proxy and configurable through `REPORT_RATE_LIMIT` / `REPORT_RATE_WINDOW_MINUTES`. This replaces the Milestone 2 limits of 5 reports per hour per device (browser token) and 30 per hour per IP. | Decided in team discussion while building #52: a browser device token raised privacy concerns (another identifier stored about each reporter) and is easy to clear, so it would not keep the limit strict; a per-IP limit is harder to get around. The original hourly limit also felt too low for genuine reporters, so a shorter 10-minute window was chosen. | Team discussion during #52 (not minuted); implemented and documented in PR #101, `docs/reports.md` ("Which IP is rate-limited" and the limitation that people on a shared network share one limit) and `docs/component-interfaces.md` |
+
+---
+
 # Initial Scope
 
 ## Scope Statement
@@ -270,7 +281,7 @@ The core system will provide:
 - risk heatmaps,
 - fire-progression visualization,
 - public fire reporting with a fire lifecycle history,
-- and simulated early-warning alerts.
+- and simulated early-warning alerts (deferred after Milestone 2; see *Changes since Milestone 2*).
 
 The team will evaluate its detection and risk models using historical wildfire data.
 
@@ -328,6 +339,8 @@ https://firms.modaps.eosdis.nasa.gov/map/
 - Allow users to select individual fires or geographic areas for more detailed information.
 
 ## 5. Early-Warning Simulation
+
+> **Deferred after Milestone 2** (optional stretch work, issue #55; not implemented). See *Changes since Milestone 2*.
 
 - Simulate an early-warning workflow when the system identifies a potential wildfire or area with elevated risk.
 - Generate a simulated alert containing the approximate location, risk/detection level, and supporting environmental information.
@@ -718,10 +731,11 @@ Only confirmed public reports are included in historical fire activity data used
     - Its observation time is in the future.
     - A required field is missing.
 
-14. Rate limiting is applied as follows:
-    - Maximum **5 reports per hour per device**, identified using a browser token.
-    - Maximum **30 reports per hour per IP address**.
-    - Attempts exceeding these limits are blocked and are not stored.
+14. Rate limiting is applied as follows (**changed after Milestone 2**: implemented as 5 reports per 10 minutes per sender IP; see *Changes since Milestone 2*):
+    - *Superseded (Milestone 2 original):* ~~Maximum 5 reports per hour per device, identified using a browser token.~~
+    - *Superseded (Milestone 2 original):* ~~Maximum 30 reports per hour per IP address.~~
+    - **Current:** maximum **5 reports per 10 minutes per sender IP** (configurable).
+    - Attempts exceeding the limit are blocked and are not stored.
 
 15. If the database is unavailable, the user receives an error message and no partial report is stored.
 
