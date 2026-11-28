@@ -86,3 +86,50 @@ Use the [project board](https://github.com/users/RianaMalhotra/projects/1), [mer
 | Smoke check / staff verification | Pending |
 | Demo recording / screenshots | Pending |
 | Final milestone report / contribution confirmation | Pending |
+
+## 8. Evidence reconciliation — November 28, 2026
+
+Prior production verification is recorded in [Sprint 6 integration verification](sprint6-integration-verification.md#production-verification--november-26-2026). The acceptance matrix now labels the pre-redeployment caveat as historical. This does not replace a final-release smoke check.
+
+| Integration PR | Status at review | Merge time (UTC) |
+| --- | --- | --- |
+| [#115](https://github.com/RianaMalhotra/EmberWatch/pull/115) | open | Not merged at check |
+| [#119](https://github.com/RianaMalhotra/EmberWatch/pull/119) | open | Not merged at check |
+| [#120](https://github.com/RianaMalhotra/EmberWatch/pull/120) | Merged | 2026-11-28T23:26:53Z |
+
+### CI evidence for the earlier PR #121 revision
+
+Commit: `4070a02bc5a67a8ec114e7bd0053fda0d1f00216`. These results do not certify subsequent documentation commits.
+
+| Workflow | Status / conclusion | Evidence |
+| --- | --- | --- |
+| Dependency security | completed / success | [Run](undefined) |
+| FIRMS full-stack integration contract | completed / success | [Run](undefined) |
+| EmberWatch Tests | completed / success | [Run](undefined) |
+| PostGIS database integration | completed / success | [Run](undefined) |
+
+### Final demo execution record
+
+Record actual outcomes as Pass, Fail, or Not run; attach dated screenshots or recording timestamps. Do not mark a step passed solely because it appears in the script.
+
+| Demo step | Final execution | Evidence |
+| --- | --- | --- |
+| 1. Homepage and freshness | Not run for final release | Pending |
+| 2. Detection selection and heatmap | Not run for final release | Pending |
+| 3. Risk explanation and missing inputs | Not run for final release | Pending |
+| 4. Historical records and empty results | Not run for final release | Pending |
+| 5. Reporting, staff moderation and authorization | Not run for final release | Pending |
+| 6. Investigation Lab and Forecast (excluding deferred #8) | Not run for final release | Pending |
+| 7. Failure and recovery in test environment | Not run for final release | Pending |
+| 8. CI and limitations walkthrough | Not run for final release | Pending |
+
+### Team confirmation
+
+| Member | Contribution summary and handoff confirmation |
+| --- | --- |
+| Riana Malhotra | Pending individual confirmation |
+| Karen Mahrous | Pending individual confirmation |
+| Ireen Cheralody | Pending individual confirmation |
+| Faria Samanta Akbar | Pending individual confirmation |
+
+Final release sign-off remains pending until the team records actual deployed revisions, demo execution and review. Do not close #62 based on this evidence template alone.
