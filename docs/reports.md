@@ -29,6 +29,8 @@ Backend for the Report a Fire form (#51). User stories: #13 (public reporting), 
 | `client_key` | Salted SHA-256 of the sender IP, used only for rate limiting. **The raw IP is never stored** |
 | `linked_report_id`, `linked_detection_id` | Provisional duplicate links (2 km / 24 h) |
 
+For what is collected from the device, who can see it, the consent step and how long it is kept, see [Location, consent and retention](security-privacy-hardening.md#location-consent-and-retention).
+
 ## Configuration (backend/.env)
 
 | Variable | Default | Purpose |
