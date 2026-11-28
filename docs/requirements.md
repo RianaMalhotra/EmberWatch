@@ -257,6 +257,16 @@ This is an internal project stakeholder rather than an external user whose needs
 
 ---
 
+# Changes since Milestone 2
+
+The requirements below are the Milestone 2 baseline. This section records significant scope changes made since then; everything else is unchanged. The [acceptance traceability matrix](acceptance-traceability.md) (#66) shows what is implemented for each selected story.
+
+| Date | Change | Why | Where it was recorded |
+| --- | --- | --- | --- |
+| Nov 2026 | **Early-Warning Simulation (story #8, scope item 5) deferred to optional stretch work; not implemented.** The simulated early-warning alerts in the Scope Statement and section 5 below are therefore out of the delivered scope. | To align with the course milestones, the team condensed seven planned sprints into four (Sprints 3–5 → Sprint 3, Sprints 6–7 → Sprint 4). The remaining sprint went to required work (integration, detection quality, security, acceptance testing, deployment, documentation). | Milestone 5 report (`milestone-submissions/`); issue #55 *"Sprint 6–7 (OPTIONAL): Historical early-warning simulation — deferred story #8"*; acceptance matrix, story #8 marked Deferred |
+
+---
+
 # Initial Scope
 
 ## Scope Statement
@@ -270,7 +280,7 @@ The core system will provide:
 - risk heatmaps,
 - fire-progression visualization,
 - public fire reporting with a fire lifecycle history,
-- and simulated early-warning alerts.
+- and simulated early-warning alerts (deferred after Milestone 2; see *Changes since Milestone 2*).
 
 The team will evaluate its detection and risk models using historical wildfire data.
 
@@ -328,6 +338,8 @@ https://firms.modaps.eosdis.nasa.gov/map/
 - Allow users to select individual fires or geographic areas for more detailed information.
 
 ## 5. Early-Warning Simulation
+
+> **Deferred after Milestone 2** (optional stretch work, issue #55; not implemented). See *Changes since Milestone 2*.
 
 - Simulate an early-warning workflow when the system identifies a potential wildfire or area with elevated risk.
 - Generate a simulated alert containing the approximate location, risk/detection level, and supporting environmental information.
