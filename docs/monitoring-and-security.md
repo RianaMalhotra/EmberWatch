@@ -1,10 +1,10 @@
 # Security, monitoring and Ask Ash
 
 The security workflow runs on pull requests to main and audits Python packages,
-production npm dependencies, secrets, and unauthenticated access to common staff
-routes. The staff regression guard does not prove role-based authorization.
-When PR #104 is merged, add tests for each actual staff endpoint using staff,
-ordinary-user, expired, and absent tokens.
+production npm dependencies and secrets, and runs the staff authorization and
+Sprint 7 security tests (`backend/tests/test_staff_authorization_guard.py` and
+`test_security_sprint7.py`). Findings, fixes, manual checks and open items for #59
+are in [security-privacy-hardening.md](security-privacy-hardening.md).
 
 The scheduled refresh watchdog checks for a successful FIRMS refresh workflow
 within seven hours. A failing watchdog job can generate GitHub Actions failure
@@ -28,13 +28,14 @@ team member; this work does not substitute for observations from two real users.
 
 ## Authorization regression scope (main branch)
 
-The security CI checks actual registered Flask staff/admin/moderation routes
-across supported HTTP methods, common expected staff paths, forged role headers,
-public report status mutation attempts, and unauthenticated metrics access.
-A missing staff route returns 404, which is safe but **not proof of RBAC**.
-These tests run automatically on pushes and pull requests to main.
-
-PR #104's authentication/moderation code is not currently on main. Once it is
-merged, extend the suite with verified staff JWT access, ordinary-user JWT
-denial, expired/malformed JWT denial, report ownership/role checks, and audit
-record assertions. Do not close #59 or #53 solely based on these guards.
+The security CI lists every registered Flask route and fails when a route that
+accepts writes is not classified as public or staff-only. For all three staff
+routes (`GET /api/staff/reports`, `PATCH /api/reports/<id>/status`,
+`GET /api/reports/<id>/audit`) it checks: no token, malformed header, forged role
+headers, an expired token, a valid user who is not on the allowlist, a Supabase
+outage and an unexpected Supabase reply (all refused with 403 and no database
+access), plus the allowlisted user (allowed). It also covers public attempts to
+change a report status, request size, rate limits, response headers, secrets in
+the repository, and the audit trail. These run on pushes and pull requests to
+main. They use a fake Supabase and database, so they do not replace the live
+checks in the Sprint 5 manual verification.

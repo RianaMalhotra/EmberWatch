@@ -22,6 +22,9 @@ const INK = "#1B2430"; // colours match prototype v2; layout lives in ReportFire
 
 
 const DISCLAIMER = "This is not an emergency service. If there is immediate danger, call 911.";
+// Shown beside "Use my current location". Keep it true to what the backend does
+// (docs/security-privacy-hardening.md, "Location, consent and retention").
+export const LOCATION_PRIVACY_NOTE = "Your browser will ask before sharing your location. If you allow it, the coordinates are sent with your report so staff can review it. The public map shows them rounded to about 1 km. We don't track you afterwards, and you can tap the map instead.";
 const PREVIEW_NOTE = "Preview: reports can't be sent yet. The reporting service is still being built.";
 
 function PinOnClick({ onPick }) {
@@ -118,9 +121,11 @@ export default function ReportFire({ onClose, onSubmitted, enabled = REPORTS_ENA
           <p className="rf-hint">Step 1 of 3</p>
           <div className="rf-warn" role="note"><strong>{DISCLAIMER}</strong></div>
           <h2>Where is the fire?</h2>
-          <button type="button" className="rf-btn rf-outline" onClick={locateMe} disabled={locating}>
+          <button type="button" className="rf-btn rf-outline" onClick={locateMe} disabled={locating}
+            aria-describedby="rf-location-privacy">
             {locating ? "Finding your location…" : "Use my current location"}
           </button>
+          <p id="rf-location-privacy" className="rf-hint rf-small">{LOCATION_PRIVACY_NOTE}</p>
           {locError && <p role="status">{locError}</p>}
           <p className="rf-hint">Or tap the map to mark the spot</p>
           <div className="rf-map">

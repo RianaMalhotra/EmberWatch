@@ -9,6 +9,7 @@ from flask_cors import CORS
 from werkzeug.exceptions import HTTPException
 
 from config import (
+    get_ash_rate_limit,
     get_cors_origins,
     get_report_hash_salt,
     get_report_rate_limit,
@@ -31,9 +32,15 @@ from report_moderation import reports_bp
 from services.report_store import RateLimited, client_key, save_report
 from services.report_validation import validate_report
 from services.client_ip import client_ip
+from services.rate_limiter import SlidingWindowLimiter
 
 app = Flask(__name__)
+# Sprint 7 (#59): refuse any request body over 256 KB before it is read, including
+# chunked uploads that send no Content-Length. The report route has its own,
+# much smaller limit (MAX_REPORT_BODY_BYTES).
+app.config["MAX_CONTENT_LENGTH"] = 256 * 1024
 app.register_blueprint(reports_bp)
+ash_limiter = SlidingWindowLimiter()
 CORS(app, resources={
     r"/api/*": {"origins": get_cors_origins()}
 })
@@ -54,12 +61,33 @@ def _record_request_metrics(response):
     return response
 
 
+@app.after_request
+def _security_headers(response):
+    """Headers for every API response (Sprint 7, #59).
+
+    The API only returns JSON, so the browser is told not to sniff it as HTML
+    and not to render it at all. Responses to a request that carried a staff
+    token, and the staff routes themselves, hold report text and precise
+    coordinates, so shared caches must not keep them.
+    """
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("Referrer-Policy", "no-referrer")
+    response.headers.setdefault("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'")
+    if "Authorization" in request.headers or request.path.startswith("/api/staff"):
+        response.headers["Cache-Control"] = "no-store"
+    return response
+
+
 @app.route("/api/internal/metrics", methods=["GET"])
 def internal_metrics():
     """Aggregate in-process metrics; require an operator-configured secret."""
     expected = os.environ.get("METRICS_TOKEN")
     supplied = request.headers.get("Authorization", "")
-    if not expected or not secrets.compare_digest(supplied, "Bearer " + expected):
+    # Compare bytes: compare_digest raises TypeError for a str with non-ASCII
+    # characters, which would turn a bad header into a 500 instead of a 404.
+    if not expected or not secrets.compare_digest(
+        supplied.encode("utf-8"), ("Bearer " + expected).encode("utf-8")
+    ):
         return jsonify({"status": "error", "message": "Not found"}), 404
     return jsonify(snapshot()), 200
 
@@ -85,6 +113,14 @@ def ash_detective():
     import os
     from urllib.request import Request, urlopen
     from urllib.error import HTTPError, URLError
+
+    # Sprint 7 (#59): this route spends the operator's OpenAI key and needs no
+    # sign-in, so limit it per sender before doing any work
+    allowed, retry_after = ash_limiter.check(_sender_ip(), get_ash_rate_limit(), 60)
+    if not allowed:
+        response = jsonify({"message": "Too many questions. Please wait a minute and try again."})
+        response.headers["Retry-After"] = str(retry_after)
+        return response, 429
 
     body = request.get_json(silent=True)
     if not isinstance(body, dict) or not isinstance(body.get("question"), str):

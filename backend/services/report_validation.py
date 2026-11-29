@@ -6,11 +6,21 @@ buildReportPayload / reportProblems in frontend/src/utils/reportForm.js.
 """
 
 import math
+import re
 from datetime import datetime, timedelta
 
 LOCATION_SOURCES = ("gps", "map")
 OBSERVED_TYPES = ("flames", "smoke", "both")
 MAX_DESCRIPTION = 500
+
+# Characters removed from the description before it is stored (Sprint 7, #59):
+# NUL and other control characters (PostgreSQL text cannot hold NUL, so one in a
+# report used to cause a 503 instead of a 400) and the Unicode bidirectional
+# overrides, which can make staff read the text in a different order than it
+# was written. Newlines, carriage returns and tabs are kept. Nothing else is
+# changed: HTML is not removed because the description is stored and returned
+# as plain text, and the web pages show it as text, never as markup.
+_STRIPPED_CHARS = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\u202a-\u202e\u2066-\u2069]")
 
 # A phone clock can be a little ahead of the server, so allow 5 minutes.
 FUTURE_TOLERANCE = timedelta(minutes=5)
@@ -83,7 +93,7 @@ def validate_report(body, now):
         if not isinstance(description, str):
             errors.append("description must be text or null.")
         else:
-            description = description.strip() or None
+            description = _STRIPPED_CHARS.sub("", description).strip() or None
             if description is not None and len(description) > MAX_DESCRIPTION:
                 errors.append(f"description must be {MAX_DESCRIPTION} characters or fewer.")
 
