@@ -4,9 +4,16 @@ import json
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 from flask import Blueprint, current_app, jsonify, request
+from config import get_staff_rate_limit, get_trusted_proxy_count
 from db import get_connection
+from services.client_ip import client_ip
+from services.rate_limiter import SlidingWindowLimiter
 
 reports_bp = Blueprint("reports", __name__)
+staff_limiter = SlidingWindowLimiter()
+# Every route that calls _staff(). Keep in sync: tests/test_security_sprint7.py
+# fails if a route in this blueprint is neither listed here nor public.
+STAFF_ENDPOINTS = frozenset({"reports.staff_reports", "reports.moderate_report", "reports.report_audit"})
 STATUSES = frozenset({"unverified", "verified", "confirmed", "rejected", "out_of_control", "being_held", "under_control", "out"})
 ALLOWED_TRANSITIONS = {"unverified":["verified","confirmed","rejected"],"verified":["confirmed","rejected"],"confirmed":["out_of_control","being_held","under_control","out","rejected"],"out_of_control":["being_held","under_control","out","rejected"],"being_held":["out_of_control","under_control","out","rejected"],"under_control":["out_of_control","being_held","out","rejected"],"out":["confirmed"],"rejected":["verified"]}
 ACTIVE = tuple(sorted(STATUSES - {"rejected", "out"}))
@@ -25,19 +32,46 @@ def _public_report(row):
     return report
 
 
+@reports_bp.before_request
+def _limit_staff_requests():
+    """Sprint 7 (#59): each staff request makes an outbound call to Supabase Auth,
+    so cap how often one sender may try (STAFF_RATE_LIMIT_PER_MINUTE)."""
+    if request.method == "OPTIONS" or request.endpoint not in STAFF_ENDPOINTS:
+        return None
+    sender = client_ip(
+        request.remote_addr, request.headers.get("X-Forwarded-For"), get_trusted_proxy_count()
+    )
+    allowed, retry_after = staff_limiter.check(sender, get_staff_rate_limit(), 60)
+    if allowed:
+        return None
+    current_app.logger.warning("Staff route rate limited: %s %s", request.method, request.path)
+    response = jsonify({"status": "error", "message": "Too many requests. Please wait and try again."})
+    response.headers["Retry-After"] = str(retry_after)
+    return response, 429
+
+
+def _deny(reason):
+    """Log why staff access was refused (never the token) and return None."""
+    current_app.logger.warning("Staff authorization denied (%s): %s %s", reason, request.method, request.path)
+    return None
+
+
 def _staff():
     """Verify a Supabase access token with Supabase Auth and allowlist its user ID.
 
     Never trust client-supplied roles, IDs, or unverified JWT claims.
-    Fail closed if Auth is unavailable or not configured.
+    Fail closed if Auth is unavailable or not configured. Every refusal is
+    logged with a reason so failed attempts can be found (Sprint 7, #59).
     """
     auth = request.headers.get("Authorization", "")
     token = auth[7:].strip() if auth.startswith("Bearer ") else ""
     base = os.environ.get("SUPABASE_URL", "").rstrip("/")
     anon_key = os.environ.get("SUPABASE_ANON_KEY", "")
     allowed = {uid.strip() for uid in os.environ.get("REPORTS_STAFF_USER_IDS", "").split(",") if uid.strip()}
-    if not (token and base.startswith("https://") and anon_key and allowed):
-        return None
+    if not (base.startswith("https://") and anon_key and allowed):
+        return _deny("staff auth not configured")
+    if not token:
+        return _deny("no bearer token")
     try:
         req = Request(
             base + "/auth/v1/user",
@@ -46,9 +80,13 @@ def _staff():
         with urlopen(req, timeout=5) as response:
             user = json.load(response)
         uid = user.get("id") if isinstance(user, dict) else None
-        return uid if isinstance(uid, str) and uid in allowed else None
-    except (HTTPError, URLError, TimeoutError, ValueError, OSError):
-        return None
+        if isinstance(uid, str) and uid in allowed:
+            return uid
+        return _deny("user not on the staff allowlist")
+    except HTTPError:
+        return _deny("token rejected by Supabase Auth")
+    except (URLError, TimeoutError, ValueError, OSError):
+        return _deny("Supabase Auth unreachable or sent an invalid reply")
 
 @reports_bp.get("/api/reports")
 def active_reports():

@@ -151,3 +151,22 @@ describe("Report a Fire (#51)", () => {
     expect(screen.queryByText(/reports can't be sent yet/)).not.toBeInTheDocument();
   });
 });
+
+describe("Location privacy notice (Sprint 7, #59)", () => {
+  it("explains what happens to a shared location before the browser asks", () => {
+    render(<ReportFire onClose={() => {}} />);
+    const button = screen.getByRole("button", { name: "Use my current location" });
+    const notice = document.getElementById(button.getAttribute("aria-describedby"));
+    expect(notice).not.toBeNull();
+    expect(notice).toHaveTextContent(/browser will ask/i);
+    expect(notice).toHaveTextContent(/rounded to about 1 km/i);
+    expect(notice).toHaveTextContent(/tap the map instead/i);
+  });
+
+  it("does not ask the browser for the location until the user presses the button", () => {
+    const getCurrentPosition = vi.fn();
+    Object.defineProperty(navigator, "geolocation", { configurable: true, value: { getCurrentPosition } });
+    render(<ReportFire onClose={() => {}} />);
+    expect(getCurrentPosition).not.toHaveBeenCalled();
+  });
+});

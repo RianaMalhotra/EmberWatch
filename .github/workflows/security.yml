@@ -51,9 +51,9 @@ jobs:
           python-version: '3.11'
       - name: Install backend dependencies
         run: pip install -r backend/requirements.txt
-      - name: Verify unauthenticated staff endpoints are not public
+      - name: Verify staff endpoints, input handling, rate limits and secrets
         working-directory: backend
-        run: python -m pytest tests/test_staff_authorization_guard.py -q
+        run: python -m pytest tests/test_staff_authorization_guard.py tests/test_security_sprint7.py -q
 
   chatbot-session-regression:
     name: Ask Ash session isolation
