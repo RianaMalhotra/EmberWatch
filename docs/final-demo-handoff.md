@@ -62,7 +62,7 @@ Replace the placeholder hosts before running the smoke check. Use the actual CI 
 - FIRMS observations may be delayed or represent other heat sources; historical observations are not current fires.
 - Forecast similarity is not calibrated wildfire probability. Historical playback and weather experiments are not the deferred early-warning alert simulation (#8/#55).
 - Reporting is not an emergency service; staff authorization, audit history and rate limiting must be checked against the deployed configuration. Shared IPs may share a report limit.
-- Security hardening and least-privilege migration work in [#119](https://github.com/RianaMalhotra/EmberWatch/pull/119) must be checked for merge and deployment status separately. Do not rotate production database credentials or apply migrations as part of this documentation PR.
+- Security hardening and least-privilege migration work in [#119](https://github.com/RianaMalhotra/EmberWatch/pull/119) has been merged; production deployment and migration status must still be verified separately. Do not rotate production database credentials or apply migrations as part of this documentation PR.
 - Requirements updates in [#120](https://github.com/RianaMalhotra/EmberWatch/pull/120) and usability changes in [#115](https://github.com/RianaMalhotra/EmberWatch/pull/115) must be reconciled with the final release after review.
 
 ## 6. Team handoff
@@ -111,8 +111,8 @@ Render settings showed On Commit, but recent deployment entries showed Manual. O
 
 | Integration PR | Status at review | Merge time (UTC) |
 | --- | --- | --- |
-| [#115](https://github.com/RianaMalhotra/EmberWatch/pull/115) | open | Not merged at check |
-| [#119](https://github.com/RianaMalhotra/EmberWatch/pull/119) | open | Not merged at check |
+| [#115](https://github.com/RianaMalhotra/EmberWatch/pull/115) | Merged | 2026-11-29T20:37:14Z |
+| [#119](https://github.com/RianaMalhotra/EmberWatch/pull/119) | Merged | 2026-11-29T00:52:28Z |
 | [#120](https://github.com/RianaMalhotra/EmberWatch/pull/120) | Merged | 2026-11-28T23:26:53Z |
 
 ### CI evidence for the earlier PR #121 revision
