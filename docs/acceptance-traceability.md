@@ -15,7 +15,26 @@ This matrix maps every acceptance criterion of the selected user stories to the 
 | ❌ Gap | Not implemented or not verified |
 | ⏸ Deferred | Story intentionally postponed |
 
-> **Production caveat.** Everything below was verified locally (automated tests, local production build). Live checks on the deployed site are separate. On Nov 26, 2026, migrations 3–5 (`detections_unique_nulls`, `fire_reports`, `report_moderation`) were applied to the production Supabase project `ash-detectives`, and `scripts/check_migrations.py` passes all 11 checks ([#114](https://github.com/RianaMalhotra/EmberWatch/pull/114)). However, the Render backend is still running commit `65a9f4c` (Oct 27, 2026), so the reporting and moderation endpoints are **not live yet**, and public reporting stays disabled in Vercel until Render is redeployed and smoke-checked ([#61](https://github.com/RianaMalhotra/EmberWatch/issues/61)).
+> **Historical production caveat (Nov 26, before redeployment; superseded by the maintainer-reported verification below).** Everything below was verified locally (automated tests, local production build). Live checks on the deployed site are separate. On Nov 26, 2026, migrations 3–5 (`detections_unique_nulls`, `fire_reports`, `report_moderation`) were applied to the production Supabase project `ash-detectives`, and `scripts/check_migrations.py` passes all 11 checks ([#114](https://github.com/RianaMalhotra/EmberWatch/pull/114)). However, the Render backend is still running commit `65a9f4c` (Oct 27, 2026), so the reporting and moderation endpoints are **not live yet**, and public reporting stays disabled in Vercel until Render is redeployed and smoke-checked ([#61](https://github.com/RianaMalhotra/EmberWatch/issues/61)).
+
+## Production verification update — Nov 26, 2026
+
+The project maintainer subsequently reported successful production public report submission, staff sign-in, moderation, audit history, non-staff authorization checks, historical detection filtering, mobile layout and heatmap age filtering. See [Sprint 6 integration verification](sprint6-integration-verification.md#production-verification--november-26-2026). These are recorded manual results, not an independent rerun against the final release. Deployment revisions and smoke-check results for November 28 are recorded in the [final handoff guide](final-demo-handoff.md). On November 29, the maintainer confirmed Render automatic deployment on commits to `main` is working. The historical criterion counts below are retained until criterion-specific evidence supports changes.
+
+### Deployment verification — November 28, 2026 (maintainer-reported)
+
+| Evidence | Recorded result |
+| --- | --- |
+| Render revision | `3ee55b6` (then-current `main`); manual deployment succeeded at 6:10 p.m. Toronto time in 59 s |
+| Vercel production revision | `3ee55b6` |
+| Smoke check | 6:19 p.m. Toronto time; **7/7 passed** |
+| Individual checks | Service health, database connectivity, detections (5/5), risk areas (13), freshness, allowed-origin CORS, denied-origin CORS |
+
+```bash
+python scripts/smoke_check.py https://emberwatch-ccub.onrender.com --frontend-origin https://ember-watch-xi.vercel.app
+```
+
+Render settings showed On Commit, but recent deployment entries showed Manual. On Nov 29, 2026, the maintainer confirmed automatic deployment on commits to `main` is working; exact trigger run and build-filter configuration were not supplied. This evidence is specific to `3ee55b6`; repeat smoke checks after subsequent production revisions. The results were supplied by the project maintainer, not independently rerun for this documentation update.
 
 ## How to reproduce the test results
 
@@ -231,7 +250,7 @@ Story: [#13](https://github.com/RianaMalhotra/EmberWatch/issues/13)
 
 | Gap | Criteria | Suggested issue |
 |---|---|---|
-| Redeploy the Render backend from current `main` (still on `65a9f4c`), then verify reporting and moderation live (migrations already applied Nov 26) | 13.x (live), 9.B4 | [#61](https://github.com/RianaMalhotra/EmberWatch/issues/61) |
+| ✅ Done — Render and Vercel revisions `3ee55b6` recorded; Nov 28 smoke checks 7/7 passed. Reporting and moderation were reported working Nov 26. | 13.x (live), 9.B4 | [#61](https://github.com/RianaMalhotra/EmberWatch/issues/61) |
 | Five-participant usability test with the defined risk/confidence/missing-data scenarios | 6.1, 6.3, 6.5 | [#60](https://github.com/RianaMalhotra/EmberWatch/issues/60) |
 | Playwright load and interaction p95 on the deployed site; k6/Locust API load test; 10,000-point workload | 9.Q1, 9.Q2, 9.Q3, 9.B1 | [#60](https://github.com/RianaMalhotra/EmberWatch/issues/60) |
 | Rank factors by contribution (weight × sub-score), show the top 3 and an area-specific summary | 3.4, 5.1, 5.3 | new issue |
@@ -244,11 +263,11 @@ Story: [#13](https://github.com/RianaMalhotra/EmberWatch/issues/13)
 
 When a pull request changes behaviour covered here, update the matching row (status, PR link and test) in the same pull request, and re-run the three test commands above. Change a status to ✅ only when the evidence column names a test or a recorded result.
 
-## Feature-branch evidence: Sprint 5 #54
+## Implementation evidence: Sprint 5 #54
 
-**Status:** Implemented on the feature branch; awaiting review and merge.
+**Status:** Implemented and merged into `main` via [PR #117](https://github.com/RianaMalhotra/EmberWatch/pull/117) on November 27, 2026 at 15:13:17 UTC. This records merge status, not independent production verification.
 
-This section supplements the existing `main` acceptance snapshot above. It records implementation evidence for Sprint 5 issue #54 and does not change the historical status of the `main` branch recorded earlier in this document.
+This section supplements the historical `main` acceptance snapshot above with implementation and subsequent merge evidence for Sprint 5 issue #54. The earlier criterion statuses and counts remain unchanged.
 
 ### Implemented functionality
 

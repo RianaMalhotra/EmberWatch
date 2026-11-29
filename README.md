@@ -1,77 +1,165 @@
-# EmberWatch — Wildfire Early Detection & Risk Monitoring
+<div align="center">
 
-**Team Ash Detectives · ECE444 Software Engineering · University of Toronto**
+# 🔥 EmberWatch
+### See the signals. Understand the risk.
 
-[Live dashboard](https://ember-watch-xi.vercel.app/) · [Issues](https://github.com/RianaMalhotra/EmberWatch/issues) · [Project board](https://github.com/users/RianaMalhotra/projects/1) · [Contributing](CONTRIBUTING.md)
+**An interactive wildfire monitoring and risk-exploration platform**
 
-> **Educational prototype, not an emergency alert service.** EmberWatch displays satellite-derived detections and experimental environmental risk estimates. Data can be delayed, incomplete, or inaccurate; do not use it for evacuation, firefighting, or other safety-critical decisions.
+*ECE444 Software Engineering · University of Toronto · Team Ash Detectives*
 
-## Overview
+[**🌐 Launch Live App**](https://ember-watch-xi.vercel.app/) · [**🗺️ Explore the Project Board**](https://github.com/users/RianaMalhotra/projects/1) · [**📋 User Stories**](docs/requirements.md) · [**🎬 Demo Guide**](docs/final-demo-handoff.md)
 
-EmberWatch addresses the difficulty of interpreting wildfire observations and environmental risk information across different sources in one accessible interface. It is intended for students, researchers, and members of the public who want to explore and understand wildfire-related data—not for emergency responders making operational decisions. The deployed React/Leaflet dashboard, Flask API, and Supabase PostgreSQL/PostGIS backend bring together monitored Canadian locations, historical and recent NASA FIRMS fire detections, environmental observations, and explainable area-level wildfire risk. **Detection confidence** (the confidence value associated with an individual satellite observation) and **risk** (a weighted estimate for a geographic area) are different quantities.
+![EmberWatch homepage](docs/homepage.webp)
 
-## Sprint 6 integration status
+</div>
 
-Sprint 6 integrates map selection, environmental risk explanations, satellite history, detection-density heatmap, public reports and authenticated staff moderation. See [Sprint 6 integration verification](docs/sprint6-integration-verification.md) for manual verification and remaining gaps. Use Explore → Map layers & legend → Show detection heatmap; the All, Last 24 h and Historical filters apply to the displayed observations. Public reporting and staff moderation were manually verified on production on November 26, 2026.
+> [!IMPORTANT]
+> **Educational prototype—not an emergency alert or fire-spread prediction service.** Satellite thermal detections may be delayed, incomplete, or unrelated to wildfires. Risk scores are experimental. Do not use EmberWatch for evacuation, firefighting, or safety-critical decisions.
 
-## Current functionality
+## ✨ At a glance
 
-| Feature | Implementation and limitations |
+**The problem.** Understanding wildfire conditions often requires piecing together satellite thermal detections, weather, terrain, historical observations, and reports from different sources. These signals have different timestamps, meanings, and uncertainties; a hotspot is not proof of an active wildfire, and a weather-derived risk score is not a fire prediction.
+
+**Our response.** EmberWatch brings those signals into a single map-based experience. Visitors can inspect monitored areas, explore historical and recent detections, understand the inputs behind a risk score, run educational scenario experiments, and submit community reports for staff review. The prototype is designed for **exploration and situational awareness**, not operational emergency decision-making.
+
+**What makes it useful:** interpretable risk factors · satellite context and history · map layers and filtering · transparent missing-data states · moderated community reports · repeatable engineering evidence.
+
+### Jump to
+
+[Product tour](#-product-tour) · [Features](#-implemented-features) · [Problem & gap](#-problem-and-gap) · [User stories](#-user-stories-and-scope) · [Milestones](#-evolution-across-milestones) · [Architecture](#architecture) · [Kanban](#-kanban-and-team-workflow) · [Software practices](#-software-engineering-practices) · [Run locally](#run-locally) · [Tests](#tests-and-verification)
+
+## 📸 Product tour
+
+<table>
+<tr>
+<td width="50%"><a href="docs/wildfire-map.webp"><img alt="Interactive map with satellite detections and monitored risk areas" src="docs/wildfire-map.webp"/></a><br/><b>Wildfire Explorer</b><br/>Inspect recent and historical satellite observations, selectable regions, layers and density visualization.</td>
+<td width="50%"><a href="docs/understand-risk.webp"><img alt="Understand Risk explanation screen" src="docs/understand-risk.webp"/></a><br/><b>Understand Risk</b><br/>Interpret the difference between an area-level experimental risk score and a satellite observation's confidence.</td>
+</tr>
+<tr>
+<td><a href="docs/investigation-lab.webp"><img alt="Investigation Lab with scenario controls" src="docs/investigation-lab.webp"/></a><br/><b>Investigation Lab</b><br/>Experiment with simulated conditions and historical playback; not a live alert simulator.</td>
+<td><a href="docs/ai-forecast.webp"><img alt="Experimental AI Forecast screen" src="docs/ai-forecast.webp"/></a><br/><b>AI Forecast</b><br/>Explore a four-day weather outlook and similarities to selected historical conditions—not wildfire probability.</td>
+</tr>
+</table>
+
+**Try a 2-minute walkthrough:** [Open the live app](https://ember-watch-xi.vercel.app/) → Explore → select a monitored region → inspect factor coverage → toggle satellite detections / heatmap → visit Understand Risk. For a full team presentation, follow the [final demo script](docs/final-demo-handoff.md).
+
+## 🚀 Implemented features
+
+| Experience | What visitors can do | Important qualification |
+| --- | --- | --- |
+| **Interactive wildfire map** | Explore monitored areas; inspect satellite markers, timestamps and details; search locations and change layers | Detections are observations, not verified fires |
+| **Environmental risk assessment** | View a 0–100 weighted risk index, LOW / MODERATE / HIGH levels, contributing factors, and input coverage | Model is heuristic, and incomplete inputs are explicitly marked |
+| **Risk-zone overlay** | Toggle 50 km circular area assessments | These are illustrative assessment footprints, not a fire-spread forecast |
+| **Detection heatmap & history** | Switch between detection markers and density, filter by age, and inspect historical records | Density is not fire severity; historical data is not current activity |
+| **Understand Risk & Investigation Lab** | Learn the meaning of model outputs; adjust simulated conditions and review historical observations | Educational exploration only |
+| **Experimental forecast** | Inspect weather outlook and selected historical-condition similarity | Not calibrated wildfire probability |
+| **Community reporting & moderation** | Submit unverified reports; authorized staff can review, publish/reject and inspect audit history | Not an emergency-response channel; final deployment should be reverified |
+| **Data integrity & usability** | See loading, empty, stale and failure states; use retry behavior and mobile-aware interfaces | External feeds and services may be unavailable |
+
+Implementation evidence: [acceptance criteria](docs/acceptance-traceability.md) · [Sprint 6 verification](docs/sprint6-integration-verification.md) · [demo checklist](docs/final-demo-handoff.md). Features in open PRs should **not** be assumed deployed until reviewed, merged and smoke-tested.
+
+## 🎯 Problem and gap
+
+| Existing challenge | Gap we targeted | EmberWatch's response |
+| --- | --- | --- |
+| Satellite, weather and historical data are spread across different interfaces | Hard to interpret signals together | Integrated map with observation details, environmental context and history |
+| A satellite hotspot can be mistaken for a confirmed fire | Confusion between **detection confidence** and **environmental risk** | Separate labels, explanations, timestamps, and source provenance |
+| Raw risk numbers conceal assumptions and data gaps | Users cannot easily assess what drives a score | Weighted factor breakdown, coverage information, missing-data warnings |
+| Historical trends and changes are cumbersome to inspect | Limited accessible exploratory workflows | Time/region filters, historical records, density layer, simulated scenarios |
+| Community observations are difficult to contextualize responsibly | Unverified reports need moderation and provenance | Submission, staff authorization, review status and audit trail |
+| Prototypes often work only for ideal requests | Failures and slow maps undermine comprehension | Automated tests, error/empty states, retry flows and map-performance work |
+
+**Scope boundary:** We do **not** claim to outperform NASA FIRMS, provide validated earlier warning, detect every fire, or predict fire spread. The value demonstrated here is an integrated, explainable exploration workflow; quantitative effectiveness remains a research question.
+
+## 👥 User stories and scope
+
+The [requirements catalogue](docs/requirements.md) and [criterion-by-criterion acceptance matrix](docs/acceptance-traceability.md) are the sources of truth. Selected stories include:
+
+| User need / story | GitHub issue | Project response |
+| --- | --- | --- |
+| Explore fire and risk information in a single dashboard | [#2](https://github.com/RianaMalhotra/EmberWatch/issues/2) | Map, region and observation inspection |
+| Visualize geographic risk | [#3](https://github.com/RianaMalhotra/EmberWatch/issues/3) | Risk overlays and detection-density option (different measures) |
+| Recover gracefully from missing data or service errors | [#4](https://github.com/RianaMalhotra/EmberWatch/issues/4) | Error, loading, retry and incomplete-data states |
+| Understand why an area has its score | [#5](https://github.com/RianaMalhotra/EmberWatch/issues/5) | Environmental-factor explanation and missing inputs |
+| Navigate and interpret the interface | [#6](https://github.com/RianaMalhotra/EmberWatch/issues/6) | Clearer UX, labels, accessibility and mobile refinements; usability study gaps remain |
+| Keep the map responsive with many detections | [#9](https://github.com/RianaMalhotra/EmberWatch/issues/9) | Layer optimizations and performance checks; not every original target is verified |
+| Differentiate satellite confidence from risk | [#10](https://github.com/RianaMalhotra/EmberWatch/issues/10) | Detection classification and explicit confidence semantics |
+| Keep implementation modular and maintainable | [#12](https://github.com/RianaMalhotra/EmberWatch/issues/12) | Frontend components, backend services, API contracts and tests |
+| Submit and review a reported fire | [#13](https://github.com/RianaMalhotra/EmberWatch/issues/13) | Community reporting, moderated publication and audit history; some criteria remain partial |
+| Simulate historical **early-warning alerts** | [#8](https://github.com/RianaMalhotra/EmberWatch/issues/8) | **Deferred** to optional stretch scope ([#55](https://github.com/RianaMalhotra/EmberWatch/issues/55)); historical playback is not this feature |
+
+The acceptance matrix is a **dated snapshot**, not a certification of current production. It identifies met, partial, unmet and deferred criteria and links supporting PRs and tests.
+
+## 🗓️ Evolution across milestones
+
+These are **development phases mapped to the course milestone evidence**, not a claim that milestone numbers and sprint numbers are interchangeable.
+
+| Stage | What improved | Evidence |
+| --- | --- | --- |
+| **Milestones 1–2 · Discovery and requirements** | Defined stakeholders, the wildfire-monitoring gap, initial candidate user stories, acceptance criteria and system boundaries | [Requirements](docs/requirements.md), [milestone submissions](milestone-submissions/) |
+| **Milestone 3 · Architecture and prototype foundation** | Turned the concept into a modular React/Flask design, API and data-model planning, and initial interface flows | [Architecture and interfaces](docs/component-interfaces.md), [architecture PDF](docs/ECE444%20PRA5%20%E2%80%93%20Architecture%20Design%20-%20Riana%20Malhotra.pdf) |
+| **Milestone 4 · Working integration** | Connected map interactions, risk services, satellite detections, and initial automated verification; moved beyond mock-only data | [Sprint 2 report](milestone-submissions/), [integration contracts](docs/sprint4-integration-contracts.md) |
+| **Milestone 5 · Feature depth and validation** | Expanded history, data ingestion and explainable assessment; added model/threshold evaluation and stronger integration checks | [Sprint 3 report](milestone-submissions/), [model notes](docs/risk-model.md), [threshold backtest](docs/threshold-backtest.md) |
+| **Milestone 6 · Hardening and release preparation** | Added reporting and moderation verification, usability and map optimization, acceptance traceability, CI evidence and a reproducible demo/handoff guide | [Sprint 6 verification](docs/sprint6-integration-verification.md), [traceability](docs/acceptance-traceability.md), [final handoff](docs/final-demo-handoff.md) |
+
+**Key progression:** requirements and mockups → functioning data-backed map and APIs → richer historical/risk workflows → reliability, performance, security and release evidence. See the linked reports for the exact milestone dates and graded deliverables.
+
+## 🗂️ Kanban and team workflow
+
+**[View the live GitHub Projects Kanban board →](https://github.com/users/RianaMalhotra/projects/1)**
+
+![Ash Detectives GitHub Projects Kanban board](docs/kanban-board.png)
+
+*Board snapshot, November 29, 2026: Backlog, Ready, In progress, In review and Done, with 37 items in Done. The live board reflects subsequent changes.*
+
+Work is tracked as [GitHub issues](https://github.com/RianaMalhotra/EmberWatch/issues) (user stories, acceptance criteria, implementation tasks, bugs), connected to [pull requests](https://github.com/RianaMalhotra/EmberWatch/pulls) and [GitHub Actions](https://github.com/RianaMalhotra/EmberWatch/actions). During planning and review, the board helps the team prioritize, assign and move work through its workflow. Its live status is authoritative; a screenshot captures only one point in time.
+
+```mermaid
+flowchart LR
+ A[Backlog / proposed] --> B[Prioritized / ready]
+ B --> C[In progress]
+ C --> D[PR review and CI]
+ D --> E[Verified and done]
+ D -->|Changes requested| C
+```
+
+The flow above is a **high-level representation** of our engineering process, not a guarantee of the board's exact column names. [Team workflow and roles](team_workflow.md) · [Contributor guide](CONTRIBUTING.md).
+
+## 🛠️ Software engineering practices
+
+| Practice | How it appears in EmberWatch | Evidence |
+| --- | --- | --- |
+| **Agile planning and issue traceability** | User stories, acceptance criteria, sprint prioritization and milestone reviews | [Board](https://github.com/users/RianaMalhotra/projects/1), [issues](https://github.com/RianaMalhotra/EmberWatch/issues), [traceability matrix](docs/acceptance-traceability.md) |
+| **Branch-based collaboration and peer review** | Feature branches, scoped PR descriptions, review and integration before merge | [PR history](https://github.com/RianaMalhotra/EmberWatch/pulls), [workflow](team_workflow.md) |
+| **Continuous integration** | GitHub Actions automatically checks backend, frontend, lint/build and data processing | [CI runs](https://github.com/RianaMalhotra/EmberWatch/actions), [workflow](.github/workflows/tests.yml) |
+| **Automated regression and coverage** | Pytest, Vitest/Testing Library, data-processing tests, API contracts, an 80% critical-backend coverage gate | [Testing](docs/testing-ci.md), [acceptance evidence](docs/acceptance-traceability.md) |
+| **Modular architecture and interface contracts** | Separated React UI, Flask services, versioned PostGIS schema, structured API handling | [Interfaces](docs/component-interfaces.md), [API contracts](docs/sprint4-integration-contracts.md) |
+| **Continuous delivery and operational checks** | Vercel/Render deployments, migration checks, smoke-check scripts, scheduled ingestion/monitoring | [Deployment runbook](docs/deployment-vercel-render.md), [operations](docs/monitoring-and-security.md) |
+| **Security and privacy** | Supabase staff authentication, protected endpoints, audit trail, environment-variable secrets and hardening review | [Reporting](docs/reports.md), [moderation auth](docs/sprint5-moderation-auth.md) |
+| **Testing beyond happy paths** | Empty/error states, degraded-data behavior, historical backtests, load-oriented map checks and limitations | [Failure handling](docs/failure-handling.md), [map performance](docs/map-performance.md), [model validation](docs/risk-model.md) |
+
+### Automated security checks
+
+![Successful GitHub Actions security workflow on PR 115](docs/security-ci.png)
+
+*Security workflow #197 on PR [#115](https://github.com/RianaMalhotra/EmberWatch/pull/115): all five jobs passed — Python audit, npm audit, secret scanning, staff authorization regression and Ask Ash session isolation. This is a point-in-time security CI result, not the full application test suite.*
+
+**Engineering evidence is not a release sign-off:** successful mocked tests do not establish a healthy live database or fresh data. Final deployment SHA, smoke checks, outstanding acceptance gaps and team sign-off are captured in the [handoff checklist](docs/final-demo-handoff.md).
+
+## 🧱 Technology stack
+
+| Layer | Technologies |
 | --- | --- |
-| Interactive dashboard | React/Vite and Leaflet map with selectable monitored areas, detection markers, area details, and loading/empty/error states. |
-| Database-backed area risk | `GET /api/risk-areas` loads monitored areas and environmental inputs from Supabase and computes risk scores. It does **not** return the original three hard-coded mock areas. Unavailable database data produces an error rather than invented observations. |
-| Risk zones (#44) | Optional **50 km circular risk-zone overlay** shaded by computed risk; dashed outlines distinguish incomplete assessments. These are model footprints, **not** a continuous interpolated heatmap or fire-spread prediction. |
-| Detection heatmap | Optional screen-space density of displayed satellite observations; replaces flame markers, respects age filters, and is not fire severity or modeled risk. |
-| Public reports and staff moderation | Public submission and map markers; authenticated staff review and audit history. Community reports are not emergency alerts. |
-| Explainable risk (#21, #45, #57) | Weighted 0–100 risk score, LOW/MODERATE/HIGH classification, factor scores, missing inputs, coverage, and model version (`weighted-index-v1`). Area detail exposes contributing environmental factors. |
-| Satellite detections (#43, #46) | `GET /api/detections` returns classified database-backed FIRMS observations, timestamps, confidence, and data gaps. `GET /api/detections/history` supports validated geographic and UTC time filters. |
-| Data ingestion and freshness (#93, #94) | Scripts and GitHub Actions workflows for Open-Meteo weather refresh and recent NASA FIRMS ingestion. The UI indicates stale observations; scheduled workflows and external feeds can fail and must be verified in deployment. |
-| Reliability and contracts (#50, #63) | JSON API errors, degraded/incomplete states, retry behavior, client response-contract tests, and backend tests with an 80% coverage gate. |
-| Historical model validation (#57) | Reproducible comparison of seven selected wildfire events against prior-year and winter dates. Fire days scored higher in all seven cases, but only one reached HIGH. This small, selected sample **does not establish accuracy or calibration**. |
+| Client | React, Vite, JavaScript, Leaflet |
+| API & domain services | Python, Flask, REST APIs |
+| Geospatial persistence | Supabase PostgreSQL + PostGIS |
+| Identity | Supabase Auth (staff workflows) |
+| Data | NASA FIRMS thermal observations, Open-Meteo weather/elevation |
+| Evaluation | Python model scripts and backtests |
+| Quality | Pytest, Vitest, Testing Library, GitHub Actions |
+| Hosting | Vercel (frontend), Render (API) |
 
-**Reporting:** Public submission, map markers, staff sign-in, moderation and audit history were manually verified on November 26, 2026. See [#104](https://github.com/RianaMalhotra/EmberWatch/pull/104), [#112](https://github.com/RianaMalhotra/EmberWatch/pull/112) and [#115](https://github.com/RianaMalhotra/EmberWatch/pull/115).
-
-## Feature highlight — interactive risk map
-
-**Try it:** Open the [live EmberWatch dashboard](https://ember-watch-xi.vercel.app/). On the Leaflet map, select a monitored area to inspect its computed risk level, score, environmental factors, and missing-data information. Toggle **Show 50 km risk zones** to display or hide the shaded circular assessment footprints while retaining selectable area markers. Explore the satellite detection markers to see reported hotspot locations, timestamps, and detection confidence.
-
-The map makes two related but different signals visible together: **area risk** is calculated from environmental factors and historical detections, while **detection confidence** describes a particular satellite observation. Incomplete scores are identified rather than presented as certain. The overlay is a visual approximation around monitored locations, not a prediction of fire spread. A live screenshot can be captured from the dashboard for reports or presentations; the README does not embed a screenshot that might become stale.
-
-## Application screenshots
-
-Explore the [live EmberWatch application](https://ember-watch-xi.vercel.app/) through these five views.
-
-### Homepage — wildfire intelligence at a glance
-
-![EmberWatch homepage with monitored-region and satellite-observation summaries](docs/homepage.webp)
-
-The landing page introduces the platform and links directly to the map, risk explanations, and experimental ML outlook.
-
-### Wildfire explorer — satellite detections and risk zones
-
-![Interactive wildfire map with satellite hotspot markers, risk zones, and map controls](docs/wildfire-map.webp)
-
-Use **Explore map** to inspect monitored regions, switch map layers, and explore satellite-derived hotspot observations. Detection markers are observations, not confirmed active wildfires; always check the displayed dates and freshness warnings.
-
-### Understand Risk — interpreting the signals
-
-![Understand Risk page explaining environmental risk, satellite detections, and data freshness](docs/understand-risk.webp)
-
-Learn the distinction between an environmental risk score, satellite detection confidence, and the age or completeness of the underlying data.
-
-### Investigation Lab — interactive experiments
-
-![Investigation Lab with weather controls and a simulated risk score](docs/investigation-lab.webp)
-
-Adjust simulated weather conditions and compare outcomes to explore how risk indicators respond. These experiments are educational simulations, not live forecasts.
-
-The Investigation Lab also supports playback of historical satellite observations. This is distinct from the proposed **historical early-warning alert simulation (user story #8)**, which remains **deferred and is not implemented**. Playback does not simulate or generate historical early-warning alerts. See [Acceptance traceability](docs/acceptance-traceability.md) for the story's status.
-
-### AI Forecast — experimental weather outlook
-
-![AI Forecast page showing the experimental machine-learning weather outlook](docs/ai-forecast.webp)
-
-Explore a four-day weather outlook and its similarity to selected historical fire-day conditions. The model's output is **not** a wildfire probability or an emergency warning.
+---
 
 ## Risk model and data provenance
 
@@ -177,6 +265,10 @@ For reporting, apply `20261112000000_fire_reports.sql` and configure backend `RE
 
 Apply the relevant migrations in `supabase/migrations/` before running loaders. Use the Supabase **session pooler** connection string. See [Database setup](docs/database.md), [Deployment guide](docs/deployment-vercel-render.md), and [Integration contracts](docs/sprint4-integration-contracts.md).
 
+## Final demo and handoff
+
+See the [final demo and handoff guide](docs/final-demo-handoff.md) for a reproducible walkthrough, documentation index, known limitations and release sign-off checklist (#62).
+
 ## Tests and verification
 
 **Acceptance traceability:** [docs/acceptance-traceability.md](docs/acceptance-traceability.md) maps every acceptance criterion of the selected user stories (#2, #3, #4, #5, #6, #8, #9, #10, #12, #13) to its issue, pull request, test result and demo step, and lists the remaining gaps (#66).
@@ -192,11 +284,14 @@ python -m pytest -q \
   --cov=services.detection_validation \
   --cov=services.detection_filter \
   --cov=services.risk_scoring \
+  --cov=services.report_validation \
+  --cov=services.report_store \
+  --cov=services.client_ip \
   --cov-report=term-missing \
   --cov-fail-under=80
 ```
 
-The CI coverage gate requires at least **80% statement coverage** across these four critical backend modules.
+The CI coverage gate requires at least **80% statement coverage** across these seven critical backend modules.
 
 **Data-processing tests** (from the repository root):
 
@@ -252,42 +347,30 @@ tests/            Cross-component and data-processing tests
 - Scheduled data refresh, live database connectivity, and deployment health require ongoing verification.
 - Further model calibration, broader unbiased evaluation, additional report workflow regression coverage, and reliability hardening remain follow-up work.
 
-## Milestone 5 — Sprint 3 review and final-milestone plan
+## Delivery status and engineering evidence
 
-**Sprint labels and course milestones are separate planning units.** The team originally planned seven development sprints. For Milestone 5, we report the completed Sprint 3 work, acknowledge implementation progress made after Sprint 3, and plan the remaining scope leading to the final course submission (Milestone 6). We are **not retroactively renaming original Sprints 3–5 as “Sprint 3” or Sprints 6–7 as “Sprint 4”**: issue, PR, and historical sprint labels remain unchanged for traceability. The remaining scope can be reprioritized or consolidated within the time available without rewriting completed work's history.
+The project progressed from a mock dashboard to a database-backed wildfire monitoring prototype. Original sprint labels are retained for traceability; course milestone planning and development sprint numbering are separate.
 
-The authoritative current state is the [GitHub project board](https://github.com/users/RianaMalhotra/projects/1), [issues](https://github.com/RianaMalhotra/EmberWatch/issues), and [merged PR history](https://github.com/RianaMalhotra/EmberWatch/pulls?q=is%3Apr+is%3Amerged). Milestone 5's separate group report contains individual task estimates, actual hours, backlog screenshots, and Milestone 6 planning tables.
+| Workstream | Evidence |
+| --- | --- |
+| Detection ingestion, classification and history | [Detection provenance](docs/detection-data-provenance.md), [history API](docs/detection-history-api.md) |
+| Explainable risk and model evaluation | [Risk model](docs/risk-model.md), [threshold backtest](docs/threshold-backtest.md) |
+| Public reporting and staff moderation | [Reporting](docs/reports.md), [authorization verification](docs/sprint5-moderation-auth.md) |
+| Reliability and performance | [Failure handling](docs/failure-handling.md), [map performance](docs/map-performance.md), [engineering hardening](docs/engineering-hardening.md) |
+| Automated quality checks and operations | [Testing and CI](docs/testing-ci.md), [monitoring and security](docs/monitoring-and-security.md), [GitHub Actions](https://github.com/RianaMalhotra/EmberWatch/actions) |
+| Final acceptance and demonstration | [Acceptance matrix](docs/acceptance-traceability.md), [final demo and handoff](docs/final-demo-handoff.md) |
 
-### Sprint 3 — detection integration, explainable risk, and deployment
+### Final review and release
 
-| Workstream | Implemented outcome | Evidence |
+As of November 28, 2026, the following changes are tracked separately. Review their current GitHub status before treating them as part of the deployed release.
+
+| Pull request | Scope | Status at this documentation update |
 | --- | --- | --- |
-| Detection dashboard (#43) | Connected classified NASA FIRMS observations to map displays; added loading, empty, error, and integration-test coverage | [PR #91](https://github.com/RianaMalhotra/EmberWatch/pull/91), [PR #67](https://github.com/RianaMalhotra/EmberWatch/pull/67) |
-| Detection data quality and history (#46) | Validated timestamps, duplicates, and ingestion; added historical detection retrieval with geographic/time filtering and a frontend history client | [PR #83](https://github.com/RianaMalhotra/EmberWatch/pull/83), [#84](https://github.com/RianaMalhotra/EmberWatch/pull/84), [#85](https://github.com/RianaMalhotra/EmberWatch/pull/85), [#89](https://github.com/RianaMalhotra/EmberWatch/pull/89) |
-| Risk transparency (#44, #45) | Added environmental-factor explanations on area selection and validation of risk scores before display | [PR #80](https://github.com/RianaMalhotra/EmberWatch/pull/80), [#81](https://github.com/RianaMalhotra/EmberWatch/pull/81) |
-| Data completeness and robustness (#27, #28) | Verified database-backed area details and distinguished incomplete/unscored assessments from valid scores | [PR #74](https://github.com/RianaMalhotra/EmberWatch/pull/74), [#75](https://github.com/RianaMalhotra/EmberWatch/pull/75) |
-| Deployment and architecture | Deployed frontend/backend with Vercel and Render, added Gunicorn and deployment guidance, and extracted shared modules | [PR #86](https://github.com/RianaMalhotra/EmberWatch/pull/86), [#88](https://github.com/RianaMalhotra/EmberWatch/pull/88), [#96](https://github.com/RianaMalhotra/EmberWatch/pull/96) |
+| [#115](https://github.com/RianaMalhotra/EmberWatch/pull/115) | End-user usability and accessibility | Open; pending integration |
+| [#119](https://github.com/RianaMalhotra/EmberWatch/pull/119) | Security and privacy hardening | Open; pending integration |
+| [#120](https://github.com/RianaMalhotra/EmberWatch/pull/120) | Requirements scope-change traceability | Open; pending integration |
 
-**Sprint 3 outcome:** The project advanced beyond a three-circle mock map to database-backed monitored areas, satellite-derived detection views, historical retrieval, and environmental-factor explanations. This is an educational integration milestone, not evidence of continuous live-feed availability or validated wildfire prediction.
-
-### Additional progress after Sprint 3 — Sprint 4 work already implemented
-
-| Workstream | Implemented outcome | Evidence |
-| --- | --- | --- |
-| Risk zones and removal of mock fallback (#44) | Rendered optional 50 km risk footprints using actual area scores; preserved selection markers and distinguished incomplete assessments | [PR #99](https://github.com/RianaMalhotra/EmberWatch/pull/99) |
-| Weather and detection refresh | Added daily weather refresh with freshness indicators and scheduled recent FIRMS ingestion (subject to external-service and deployment health) | [PR #93](https://github.com/RianaMalhotra/EmberWatch/pull/93), [#94](https://github.com/RianaMalhotra/EmberWatch/pull/94) |
-| Dashboard usability | Improved responsive layout, navigation, and presentation | [PR #90](https://github.com/RianaMalhotra/EmberWatch/pull/90), [#92](https://github.com/RianaMalhotra/EmberWatch/pull/92) |
-| React–Flask/Supabase contracts (#50, #63) | Added client/backend contract and failure tests and documented environment/database integration requirements | [PR #97](https://github.com/RianaMalhotra/EmberWatch/pull/97), [#98](https://github.com/RianaMalhotra/EmberWatch/pull/98) |
-| Model explainability and historical validation (#57) | Checked deterministic scoring, missing-data boundaries, factor weights and provenance; compared seven selected fire days with control dates | [PR #102](https://github.com/RianaMalhotra/EmberWatch/pull/102), [validation documentation](docs/risk-model.md) |
-| Public reporting interface (#51) | Added a frontend Report a Fire form; server-side report persistence remains separate work | [PR #76](https://github.com/RianaMalhotra/EmberWatch/pull/76) |
-
-**Outstanding at the time of this update (check live PR status):** [PR #100](https://github.com/RianaMalhotra/EmberWatch/pull/100) (additional external-source and model-failure hardening) and [PR #101](https://github.com/RianaMalhotra/EmberWatch/pull/101) (validated, rate-limited public-report storage) remain open. These should not be described as completed deliverables until merged and verified.
-
-### Remaining planned work toward Milestone 6
-
-The merged implementation is supported by backend Pytest coverage checks, frontend Vitest contracts, lint/build checks, and data/model validation scripts. To reproduce them, use the [Tests and verification](#tests-and-verification) commands above and review [GitHub Actions](https://github.com/RianaMalhotra/EmberWatch/actions). Tests with mocks do not establish that the deployed API, Supabase database, or scheduled feeds are currently healthy.
-
-The original Sprint 5–7 backlog remains useful as a record of the initial plan, **not a claim that three additional course milestones or sprint submissions exist**. The team will consolidate and prioritize its unfinished items for the remaining development period before Milestone 6: verify end-to-end deployed behavior, reconcile and review outstanding PRs, confirm database migrations and data freshness, address model calibration and incomplete NDVI inputs, and prepare the final demonstration, presentation, and report. This is a revised delivery plan, not a retroactive rewrite of sprint completion dates. See the [prioritized backlog](https://github.com/users/RianaMalhotra/projects/1) for up-to-date ownership and status.
+The final release requires reviewed changes, passing CI, recorded deployed revisions, smoke checks and demo evidence. The acceptance matrix contains a historical snapshot and must be reconciled with the final deployment evidence. Early-warning alert simulation remains deferred; it is not the Investigation Lab's historical playback.
 
 ## Project tools and links
 
@@ -303,8 +386,6 @@ The original Sprint 5–7 backlog remains useful as a record of the initial plan
 | Supabase | Hosted PostgreSQL/PostGIS database | [Supabase](https://supabase.com/) |
 | NASA FIRMS | Satellite active-fire observation source | [NASA FIRMS](https://firms.modaps.eosdis.nasa.gov/) |
 | Open-Meteo | Weather and elevation data source | [Open-Meteo](https://open-meteo.com/) |
-
-For the Milestone 5 group submission, the **prioritized backlog screenshot**, Sprint 3 task estimates versus actual hours, and Milestone 6 estimates belong in the submitted group PDF; they are not replacements for the README requirements.
 
 ## Team and collaboration
 
