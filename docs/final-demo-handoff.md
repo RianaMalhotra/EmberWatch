@@ -72,7 +72,8 @@ Use the [project board](https://github.com/users/RianaMalhotra/projects/1), [mer
 ## 7. Final release sign-off
 
 - [ ] Merge approved final PRs; record final main SHA and CI links.
-- [ ] Record Vercel and Render live revisions, auto-deploy configuration and smoke-check results.
+- [x] Record Vercel and Render live revisions and smoke-check results for `3ee55b6` (Nov 28).
+- [ ] Verify Render automatic deployment triggers/build filters and repeat smoke checks after subsequent production revisions.
 - [ ] Verify production reporting and staff authorization without exposing secrets.
 - [ ] Reconcile acceptance matrix snapshot and production caveat with current evidence. README records manual reporting/moderation verification on Nov 26, while the older matrix caveat says it was not live; retain historical evidence but clearly label the current status after verification.
 - [ ] Complete the demo above and save recording or screenshots with date and commit.
@@ -82,14 +83,30 @@ Use the [project board](https://github.com/users/RianaMalhotra/projects/1), [mer
 | Evidence | Final value (fill at sign-off) |
 | --- | --- |
 | Main commit / CI run | Pending |
-| Vercel revision / Render revision | Pending |
-| Smoke check / staff verification | Pending |
+| Vercel revision / Render revision | Both `3ee55b6` (Nov 28, maintainer-reported) |
+| Smoke check / staff verification | 7/7 smoke checks passed Nov 28; prior staff verification Nov 26; final-release staff recheck pending |
 | Demo recording / screenshots | Pending |
 | Final milestone report / contribution confirmation | Pending |
 
 ## 8. Evidence reconciliation — November 28, 2026
 
-Prior production verification is recorded in [Sprint 6 integration verification](sprint6-integration-verification.md#production-verification--november-26-2026). The acceptance matrix now labels the pre-redeployment caveat as historical. This does not replace a final-release smoke check.
+Prior production verification is recorded in [Sprint 6 integration verification](sprint6-integration-verification.md#production-verification--november-26-2026). The acceptance matrix now labels the pre-redeployment caveat as historical. The following deployment evidence records the Nov 28 baseline; repeat checks after subsequent production changes.
+
+### Deployment verification — November 28, 2026 (maintainer-reported)
+
+| Evidence | Recorded result |
+| --- | --- |
+| Render revision | `3ee55b6` (then-current `main`); manual deployment succeeded at 6:10 p.m. Toronto time in 59 s |
+| Vercel production revision | `3ee55b6` |
+| Smoke check | 6:19 p.m. Toronto time; **7/7 passed** |
+| Individual checks | Service health, database connectivity, detections (5/5), risk areas (13), freshness, allowed-origin CORS, denied-origin CORS |
+
+```bash
+python scripts/smoke_check.py https://emberwatch-ccub.onrender.com --frontend-origin https://ember-watch-xi.vercel.app
+```
+
+Render settings showed On Commit, but recent deployment entries showed Manual. Verify build filters and automatic deployment triggers separately. This evidence is specific to `3ee55b6`; repeat smoke checks after subsequent production revisions. The results were supplied by the project maintainer, not independently rerun for this documentation update.
+
 
 | Integration PR | Status at review | Merge time (UTC) |
 | --- | --- | --- |
@@ -132,4 +149,4 @@ Record actual outcomes as Pass, Fail, or Not run; attach dated screenshots or re
 | Ireen Cheralody | Pending individual confirmation |
 | Faria Samanta Akbar | Pending individual confirmation |
 
-Final release sign-off remains pending until the team records actual deployed revisions, demo execution and review. Do not close #62 based on this evidence template alone.
+Final release sign-off remains pending until the team confirms the final deployed revisions after integration, demo execution and review. Do not close #62 based on this evidence template alone.
