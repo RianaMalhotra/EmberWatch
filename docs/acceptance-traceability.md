@@ -19,7 +19,22 @@ This matrix maps every acceptance criterion of the selected user stories to the 
 
 ## Production verification update — Nov 26, 2026
 
-The project maintainer subsequently reported successful production public report submission, staff sign-in, moderation, audit history, non-staff authorization checks, historical detection filtering, mobile layout and heatmap age filtering. See [Sprint 6 integration verification](sprint6-integration-verification.md#production-verification--november-26-2026). These are recorded manual results, not an independent rerun against the final release. The exact final deployed revisions and fresh smoke-check results remain pending. The historical criterion counts below are retained until criterion-specific evidence supports changes.
+The project maintainer subsequently reported successful production public report submission, staff sign-in, moderation, audit history, non-staff authorization checks, historical detection filtering, mobile layout and heatmap age filtering. See [Sprint 6 integration verification](sprint6-integration-verification.md#production-verification--november-26-2026). These are recorded manual results, not an independent rerun against the final release. Deployment revisions and smoke-check results for November 28 are recorded below. The historical criterion counts below are retained until criterion-specific evidence supports changes.
+
+### Deployment verification — November 28, 2026 (maintainer-reported)
+
+| Evidence | Recorded result |
+| --- | --- |
+| Render revision | `3ee55b6` (then-current `main`); manual deployment succeeded at 6:10 p.m. Toronto time in 59 s |
+| Vercel production revision | `3ee55b6` |
+| Smoke check | 6:19 p.m. Toronto time; **7/7 passed** |
+| Individual checks | Service health, database connectivity, detections (5/5), risk areas (13), freshness, allowed-origin CORS, denied-origin CORS |
+
+```bash
+python scripts/smoke_check.py https://emberwatch-ccub.onrender.com --frontend-origin https://ember-watch-xi.vercel.app
+```
+
+Render settings showed On Commit, but recent deployment entries showed Manual. Verify build filters and automatic deployment triggers separately. This evidence is specific to `3ee55b6`; repeat smoke checks after subsequent production revisions. The results were supplied by the project maintainer, not independently rerun for this documentation update.
 
 ## How to reproduce the test results
 
@@ -235,7 +250,7 @@ Story: [#13](https://github.com/RianaMalhotra/EmberWatch/issues/13)
 
 | Gap | Criteria | Suggested issue |
 |---|---|---|
-| Record final Render revision and repeat smoke checks; reporting and moderation were subsequently reported working on Nov 26 | 13.x (live), 9.B4 | [#61](https://github.com/RianaMalhotra/EmberWatch/issues/61) |
+| ✅ Done — Render and Vercel revisions `3ee55b6` recorded; Nov 28 smoke checks 7/7 passed. Reporting and moderation were reported working Nov 26. | 13.x (live), 9.B4 | [#61](https://github.com/RianaMalhotra/EmberWatch/issues/61) |
 | Five-participant usability test with the defined risk/confidence/missing-data scenarios | 6.1, 6.3, 6.5 | [#60](https://github.com/RianaMalhotra/EmberWatch/issues/60) |
 | Playwright load and interaction p95 on the deployed site; k6/Locust API load test; 10,000-point workload | 9.Q1, 9.Q2, 9.Q3, 9.B1 | [#60](https://github.com/RianaMalhotra/EmberWatch/issues/60) |
 | Rank factors by contribution (weight × sub-score), show the top 3 and an area-specific summary | 3.4, 5.1, 5.3 | new issue |
