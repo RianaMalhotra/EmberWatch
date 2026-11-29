@@ -33,6 +33,8 @@ Never put a secret in a `VITE_*` variable: Vite embeds those into the browser bu
 | `SUPABASE_URL` | Needed for staff moderation | HTTPS URL of the Supabase project (for example `https://<project-ref>.supabase.co`). Used only to verify staff sign-in tokens with Supabase Auth. Not a secret, but backend-only. |
 | `SUPABASE_ANON_KEY` | Needed for staff moderation | The public (publishable) Supabase API key that the Auth endpoint accepts. Never use the service-role key. |
 | `REPORTS_STAFF_USER_IDS` | Needed for staff moderation | Comma-separated Supabase Auth user UUIDs allowed to moderate reports. **Backend only**: never put it in a `VITE_*` variable. If any of these three is missing, the staff routes answer 403 and nobody can moderate (fails closed). Details: [sprint5-moderation-auth.md](sprint5-moderation-auth.md). |
+| `ASH_RATE_LIMIT_PER_MINUTE` | Optional | Requests per minute one sender may make to `POST /api/ash-detective`, which spends `OPENAI_API_KEY`. Default `10`. Counted in memory per worker, so 2 workers allow up to twice this. Over the limit answers 429 with `Retry-After`. |
+| `STAFF_RATE_LIMIT_PER_MINUTE` | Optional | Requests per minute one sender may make to the staff moderation routes. Default `60`. Needs `TRUSTED_PROXY_COUNT=1` on Render, or every visitor shares one limit. |
 | `MIN_DETECTION_CONFIDENCE` | Optional | 0 to 100. Default `20`. The value is provisional; change it only after a team decision (see [threshold backtest](threshold-backtest.md)). A bad value makes `/api/detections` answer 500. |
 | `DB_STATEMENT_TIMEOUT_MS` | Optional | Cancels a database query that runs longer than this. Opt-in because some Supabase poolers reject startup options; check `/api/health/db` after setting it. |
 
@@ -66,6 +68,8 @@ Apply every file in `supabase/migrations/` **in filename order**, once, to the S
 | 3 | `20261031000000_detections_unique_nulls.sql` | Duplicate check that treats a missing satellite as one value. **Needs PostgreSQL 15 or newer** (`NULLS NOT DISTINCT`) |
 | 4 | `20261112000000_fire_reports.sql` | `fire_reports` table and row level security |
 | 5 | `20261114000000_report_moderation.sql` | More review statuses on `fire_reports`, and the `fire_report_audit` table (who changed which report, and when) with row level security. **Apply after migration 4.** Needed by the staff moderation routes |
+| 6 | `20261126000000_add_fire_report_ended_at.sql` | `ended_at` on `fire_reports`, set when a report is marked `out` |
+| 7 | `20261128000000_least_privilege_roles.sql` | Two restricted database roles, `emberwatch_api` (Flask) and `emberwatch_ingest` (data loaders), with only the privileges each needs. **No login until you set a password**, so applying it changes nothing by itself. Switching `DATABASE_URL` to them is a separate, reversible step: [security-privacy-hardening.md](security-privacy-hardening.md#least-privilege-database-access) |
 
 The SQL editor does not remember what you ran, so write each applied file and the date in the blockers log below. Migrations only go forward: there are no "down" scripts (see rollback below).
 

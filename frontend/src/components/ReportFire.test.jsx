@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import ReportFire from "./ReportFire";
 import { submitReport } from "../services/reportApi";
@@ -104,6 +104,20 @@ describe("Report a Fire (#51)", () => {
     expect(screen.getByText("Report ID: 42")).toBeInTheDocument();
   });
 
+  it("prevents duplicate submits while the first request is pending, without a real API", async () => {
+    submitReport.mockImplementation(() => new Promise(() => {}));
+    const user = userEvent.setup();
+    render(<ReportFire onClose={() => {}} enabled />);
+    await fillToReview(user);
+
+    const send = screen.getByRole("button", { name: "Submit report" });
+    fireEvent.click(send);
+    fireEvent.click(send);
+
+    expect(submitReport).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole("button", { name: "Sending…" })).toBeDisabled();
+  });
+
   it("keeps the answers and shows an error if saving fails", async () => {
     submitReport.mockRejectedValue(new Error("The report could not be saved (error 503). Please try again."));
     const user = userEvent.setup();
@@ -135,5 +149,24 @@ describe("Report a Fire (#51)", () => {
   it("shows no preview note when reporting is enabled", () => {
     render(<ReportFire onClose={() => {}} enabled />);
     expect(screen.queryByText(/reports can't be sent yet/)).not.toBeInTheDocument();
+  });
+});
+
+describe("Location privacy notice (Sprint 7, #59)", () => {
+  it("explains what happens to a shared location before the browser asks", () => {
+    render(<ReportFire onClose={() => {}} />);
+    const button = screen.getByRole("button", { name: "Use my current location" });
+    const notice = document.getElementById(button.getAttribute("aria-describedby"));
+    expect(notice).not.toBeNull();
+    expect(notice).toHaveTextContent(/browser will ask/i);
+    expect(notice).toHaveTextContent(/rounded to about 1 km/i);
+    expect(notice).toHaveTextContent(/tap the map instead/i);
+  });
+
+  it("does not ask the browser for the location until the user presses the button", () => {
+    const getCurrentPosition = vi.fn();
+    Object.defineProperty(navigator, "geolocation", { configurable: true, value: { getCurrentPosition } });
+    render(<ReportFire onClose={() => {}} />);
+    expect(getCurrentPosition).not.toHaveBeenCalled();
   });
 });

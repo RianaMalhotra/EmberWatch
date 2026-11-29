@@ -129,3 +129,22 @@ def get_trusted_proxy_count():
     if value < 0:
         raise ValueError(f"TRUSTED_PROXY_COUNT cannot be negative, got {value}")
     return value
+
+
+# Sprint 7 (#59): limits for routes that have no database row to count.
+# Counted in memory per worker process, per sender IP (services/rate_limiter.py).
+# ASH_RATE_LIMIT_PER_MINUTE caps POST /api/ash-detective, which spends the
+# operator's OpenAI key. STAFF_RATE_LIMIT_PER_MINUTE caps requests to the staff
+# routes, each of which makes an outbound call to Supabase Auth.
+DEFAULT_ASH_RATE_LIMIT_PER_MINUTE = 10
+DEFAULT_STAFF_RATE_LIMIT_PER_MINUTE = 60
+
+
+def get_ash_rate_limit():
+    """Requests per minute one sender may make to POST /api/ash-detective."""
+    return _positive_int_env("ASH_RATE_LIMIT_PER_MINUTE", DEFAULT_ASH_RATE_LIMIT_PER_MINUTE)
+
+
+def get_staff_rate_limit():
+    """Requests per minute one sender may make to the staff moderation routes."""
+    return _positive_int_env("STAFF_RATE_LIMIT_PER_MINUTE", DEFAULT_STAFF_RATE_LIMIT_PER_MINUTE)

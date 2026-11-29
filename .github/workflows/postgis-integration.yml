@@ -43,4 +43,4 @@ jobs:
               conn.execute(Path("tests/postgis_contract_schema.sql").read_text())
           PY
       - name: Test real database ingestion and Flask response
-        run: python -m pytest tests/test_postgis_integration.py -q
+        run: python -m pytest tests/test_postgis_integration.py tests/test_check_least_privilege.py -q
