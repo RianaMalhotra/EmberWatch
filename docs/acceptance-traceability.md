@@ -263,11 +263,11 @@ Story: [#13](https://github.com/RianaMalhotra/EmberWatch/issues/13)
 
 When a pull request changes behaviour covered here, update the matching row (status, PR link and test) in the same pull request, and re-run the three test commands above. Change a status to ✅ only when the evidence column names a test or a recorded result.
 
-## Feature-branch evidence: Sprint 5 #54
+## Implementation evidence: Sprint 5 #54
 
-**Status:** Implemented on the feature branch; awaiting review and merge.
+**Status:** Implemented and merged into `main` via [PR #117](https://github.com/RianaMalhotra/EmberWatch/pull/117) on November 27, 2026 at 15:13:17 UTC. This records merge status, not independent production verification.
 
-This section supplements the existing `main` acceptance snapshot above. It records implementation evidence for Sprint 5 issue #54 and does not change the historical status of the `main` branch recorded earlier in this document.
+This section supplements the historical `main` acceptance snapshot above with implementation and subsequent merge evidence for Sprint 5 issue #54. The earlier criterion statuses and counts remain unchanged.
 
 ### Implemented functionality
 
