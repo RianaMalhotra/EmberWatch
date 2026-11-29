@@ -108,6 +108,10 @@ These are **development phases mapped to the course milestone evidence**, not a 
 
 **[View the live GitHub Projects Kanban board →](https://github.com/users/RianaMalhotra/projects/1)**
 
+![Ash Detectives GitHub Projects Kanban board](docs/kanban-board.png)
+
+*Board snapshot, November 29, 2026: Backlog, Ready, In progress, In review and Done, with 37 items in Done. The live board reflects subsequent changes.*
+
 Work is tracked as [GitHub issues](https://github.com/RianaMalhotra/EmberWatch/issues) (user stories, acceptance criteria, implementation tasks, bugs), connected to [pull requests](https://github.com/RianaMalhotra/EmberWatch/pulls) and [GitHub Actions](https://github.com/RianaMalhotra/EmberWatch/actions). During planning and review, the board helps the team prioritize, assign and move work through its workflow. Its live status is authoritative; a screenshot captures only one point in time.
 
 ```mermaid
@@ -133,6 +137,12 @@ The flow above is a **high-level representation** of our engineering process, no
 | **Continuous delivery and operational checks** | Vercel/Render deployments, migration checks, smoke-check scripts, scheduled ingestion/monitoring | [Deployment runbook](docs/deployment-vercel-render.md), [operations](docs/monitoring-and-security.md) |
 | **Security and privacy** | Supabase staff authentication, protected endpoints, audit trail, environment-variable secrets and hardening review | [Reporting](docs/reports.md), [moderation auth](docs/sprint5-moderation-auth.md) |
 | **Testing beyond happy paths** | Empty/error states, degraded-data behavior, historical backtests, load-oriented map checks and limitations | [Failure handling](docs/failure-handling.md), [map performance](docs/map-performance.md), [model validation](docs/risk-model.md) |
+
+### Automated security checks
+
+![Successful GitHub Actions security workflow on PR 115](docs/security-ci.png)
+
+*Security workflow #197 on PR [#115](https://github.com/RianaMalhotra/EmberWatch/pull/115): all five jobs passed — Python audit, npm audit, secret scanning, staff authorization regression and Ask Ash session isolation. This is a point-in-time security CI result, not the full application test suite.*
 
 **Engineering evidence is not a release sign-off:** successful mocked tests do not establish a healthy live database or fresh data. Final deployment SHA, smoke checks, outstanding acceptance gaps and team sign-off are captured in the [handoff checklist](docs/final-demo-handoff.md).
 
