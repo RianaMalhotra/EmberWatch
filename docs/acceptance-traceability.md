@@ -19,7 +19,7 @@ This matrix maps every acceptance criterion of the selected user stories to the 
 
 ## Production verification update — Nov 26, 2026
 
-The project maintainer subsequently reported successful production public report submission, staff sign-in, moderation, audit history, non-staff authorization checks, historical detection filtering, mobile layout and heatmap age filtering. See [Sprint 6 integration verification](sprint6-integration-verification.md#production-verification--november-26-2026). These are recorded manual results, not an independent rerun against the final release. Deployment revisions and smoke-check results for November 28 are recorded below. The historical criterion counts below are retained until criterion-specific evidence supports changes.
+The project maintainer subsequently reported successful production public report submission, staff sign-in, moderation, audit history, non-staff authorization checks, historical detection filtering, mobile layout and heatmap age filtering. See [Sprint 6 integration verification](sprint6-integration-verification.md#production-verification--november-26-2026). These are recorded manual results, not an independent rerun against the final release. Deployment revisions and smoke-check results for November 28 are recorded in the [final handoff guide](final-demo-handoff.md). On November 29, the maintainer confirmed Render automatic deployment on commits to `main` is working. The historical criterion counts below are retained until criterion-specific evidence supports changes.
 
 ### Deployment verification — November 28, 2026 (maintainer-reported)
 
@@ -34,7 +34,7 @@ The project maintainer subsequently reported successful production public report
 python scripts/smoke_check.py https://emberwatch-ccub.onrender.com --frontend-origin https://ember-watch-xi.vercel.app
 ```
 
-Render settings showed On Commit, but recent deployment entries showed Manual. Verify build filters and automatic deployment triggers separately. This evidence is specific to `3ee55b6`; repeat smoke checks after subsequent production revisions. The results were supplied by the project maintainer, not independently rerun for this documentation update.
+Render settings showed On Commit, but recent deployment entries showed Manual. On Nov 29, 2026, the maintainer confirmed automatic deployment on commits to `main` is working; exact trigger run and build-filter configuration were not supplied. This evidence is specific to `3ee55b6`; repeat smoke checks after subsequent production revisions. The results were supplied by the project maintainer, not independently rerun for this documentation update.
 
 ## How to reproduce the test results
 
