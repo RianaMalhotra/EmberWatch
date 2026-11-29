@@ -26,7 +26,7 @@ flowchart LR
   A --> R[Risk scoring]
 ```
 
-Use the README and deployment runbook for exact environment variables, migrations and local startup. Keep database credentials, staff credentials and salts server-side. Verify the frontend and backend deployed revisions independently; documentation-only or frontend-only changes may not trigger a backend build. Render auto-deploy was observed set to On Commit on Nov 28; confirm the current setting and any build filters before release.
+Use the README and deployment runbook for exact environment variables, migrations and local startup. Keep database credentials, staff credentials and salts server-side. Verify the frontend and backend deployed revisions independently; documentation-only or frontend-only changes may not trigger a backend build. Render auto-deploy was observed set to On Commit on Nov 28; the maintainer confirmed automatic deployment on commits to `main` on Nov 29.
 
 ## 3. Demonstration script (suggested 8–10 minutes)
 
@@ -73,7 +73,8 @@ Use the [project board](https://github.com/users/RianaMalhotra/projects/1), [mer
 
 - [ ] Merge approved final PRs; record final main SHA and CI links.
 - [x] Record Vercel and Render live revisions and smoke-check results for `3ee55b6` (Nov 28).
-- [ ] Verify Render automatic deployment triggers/build filters and repeat smoke checks after subsequent production revisions.
+- [x] Verify Render automatic deployment on commits to `main` (maintainer confirmed Nov 29, 2026).
+- [ ] Repeat smoke checks after subsequent production revisions.
 - [ ] Verify production reporting and staff authorization without exposing secrets.
 - [ ] Reconcile acceptance matrix snapshot and production caveat with current evidence. README records manual reporting/moderation verification on Nov 26, while the older matrix caveat says it was not live; retain historical evidence but clearly label the current status after verification.
 - [ ] Complete the demo above and save recording or screenshots with date and commit.
@@ -105,7 +106,7 @@ Prior production verification is recorded in [Sprint 6 integration verification]
 python scripts/smoke_check.py https://emberwatch-ccub.onrender.com --frontend-origin https://ember-watch-xi.vercel.app
 ```
 
-Render settings showed On Commit, but recent deployment entries showed Manual. Verify build filters and automatic deployment triggers separately. This evidence is specific to `3ee55b6`; repeat smoke checks after subsequent production revisions. The results were supplied by the project maintainer, not independently rerun for this documentation update.
+Render settings showed On Commit, but recent deployment entries showed Manual. On Nov 29, 2026, the maintainer confirmed automatic deployment on commits to `main` is working; exact trigger run and build-filter configuration were not supplied. This evidence is specific to `3ee55b6`; repeat smoke checks after subsequent production revisions. The results were supplied by the project maintainer, not independently rerun for this documentation update.
 
 
 | Integration PR | Status at review | Merge time (UTC) |
