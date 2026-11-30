@@ -243,6 +243,17 @@ def ash_detective():
         return jsonify({"message": "AI service unavailable; use local assistant guidance"}), 503
 
 
+@app.route("/", methods=["GET"])
+def index():
+    """Public API landing endpoint; database health is checked separately."""
+    return jsonify({
+        "service": "EmberWatch API",
+        "status": "running",
+        "frontend": "https://ember-watch-xi.vercel.app",
+        "health": "/api/health",
+    }), 200
+
+
 @app.route("/api/health", methods=["GET"])
 def health_check():
     return jsonify({
