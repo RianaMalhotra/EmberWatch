@@ -73,3 +73,168 @@
 @media(max-width:760px){.ew-app .ew-analytics-hero{padding:16px;grid-template-columns:1fr}.ew-app .ew-analytics-hero-tags{display:none}}
 
 .ew-app .ew-analytics .ew-analytics-disclaimer,.ew-app .ew-analytics-panel p,.ew-app .ew-analytics-metrics small,.ew-app .ew-analytics-inline-stats small{font-size:14px;line-height:1.55;color:#e1d3c9;overflow-wrap:anywhere}
+
+/* Historical fire records: refined filters and expandable data information. */
+.ew-app .ew-history {
+  border-color: #594638;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(204, 94, 38, .08), transparent 35%),
+    #191b1d;
+}
+
+.ew-app .ew-history .ew-analytics-controls label {
+  color: #f4e5d9;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .025em;
+}
+
+.ew-app .ew-history select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 46px;
+  padding: 11px 42px 11px 14px;
+  color: #fff1e6;
+  background-color: #292725;
+  background-image:
+    linear-gradient(45deg, transparent 50%, #f4a16d 50%),
+    linear-gradient(135deg, #f4a16d 50%, transparent 50%);
+  background-position:
+    calc(100% - 19px) 19px,
+    calc(100% - 14px) 19px;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  border: 1px solid #76543f;
+  border-radius: 9px;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+
+.ew-app .ew-history select:hover {
+  border-color: #d18455;
+  background-color: #332b26;
+}
+
+.ew-app .ew-history select:focus-visible {
+  outline: 2px solid #ffad75;
+  outline-offset: 3px;
+  border-color: #ffad75;
+}
+
+.ew-app .ew-history select option {
+  color: #fff1e6;
+  background: #292725;
+}
+
+.ew-app .ew-history details {
+  margin: 18px 0 22px;
+  border: 1px solid #554337;
+  border-radius: 10px;
+  background: #222120;
+  overflow: hidden;
+}
+
+.ew-app .ew-history details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 17px;
+  color: #ffc092;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  transition: background-color .18s ease, color .18s ease;
+}
+
+.ew-app .ew-history details summary::-webkit-details-marker {
+  display: none;
+}
+
+.ew-app .ew-history details summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-right: 2px solid #f4a16d;
+  border-bottom: 2px solid #f4a16d;
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform .18s ease;
+}
+
+.ew-app .ew-history details[open] summary::after {
+  transform: rotate(225deg) translate(-2px, -1px);
+}
+
+.ew-app .ew-history details summary:hover {
+  color: #ffe0c7;
+  background: #302720;
+}
+
+.ew-app .ew-history details summary:focus-visible {
+  outline: 2px solid #ffad75;
+  outline-offset: -3px;
+}
+
+.ew-app .ew-history details p {
+  margin: 0;
+  padding: 0 17px 12px;
+  color: #d4c8be !important;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.ew-app .ew-history details p:last-child {
+  padding-bottom: 16px;
+}
+
+@media (max-width: 650px) {
+  .ew-app .ew-history select {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .ew-app .ew-history details summary {
+    min-height: 48px;
+  }
+}
+
+/* Historical fire records: match native date inputs to the styled region dropdown. */
+.ew-app .ew-history input[type="date"] {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  color: #fff1e6;
+  color-scheme: dark;
+  background: #292725;
+  border: 1px solid #76543f;
+  border-radius: 9px;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+
+.ew-app .ew-history input[type="date"]:hover {
+  border-color: #d18455;
+  background-color: #332b26;
+}
+
+.ew-app .ew-history input[type="date"]:focus-visible {
+  outline: 2px solid #ffad75;
+  outline-offset: 3px;
+  border-color: #ffad75;
+}
+
+.ew-app .ew-history input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  filter: invert(76%) sepia(32%) saturate(700%) hue-rotate(329deg) brightness(105%);
+}
+
+@media (max-width: 650px) {
+  .ew-app .ew-history input[type="date"] {
+    min-height: 48px;
+  }
+}
