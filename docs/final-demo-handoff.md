@@ -67,7 +67,7 @@ Replace the placeholder hosts before running the smoke check. Use the actual CI 
 
 ## 6. Team handoff
 
-Use the [project board](https://github.com/users/RianaMalhotra/projects/1), [merged PR history](https://github.com/RianaMalhotra/EmberWatch/pulls?q=is%3Apr+is%3Amerged) and milestone reports for individual contribution evidence. Each team member should confirm their contribution summary and any outstanding ownership before submission; do not infer hours or individual credit from commit counts.
+Use the [project board](https://github.com/users/RianaMalhotra/projects/1), [merged PR history](https://github.com/RianaMalhotra/EmberWatch/pulls?q=is%3Apr+is%3Amerged) and milestone reports for individual contribution evidence. All four team members' contribution and handoff confirmations were reported complete by the project lead on Nov 30, 2026. Do not infer hours or individual credit from commit counts.
 
 ## 7. Final release sign-off
 
@@ -78,7 +78,7 @@ Use the [project board](https://github.com/users/RianaMalhotra/projects/1), [mer
 - [ ] Verify production reporting and staff authorization without exposing secrets.
 - [ ] Reconcile acceptance matrix snapshot and production caveat with current evidence. README records manual reporting/moderation verification on Nov 26, while the older matrix caveat says it was not live; retain historical evidence but clearly label the current status after verification.
 - [ ] Complete the demo above and save recording or screenshots with date and commit.
-- [ ] Confirm final requirements changes, known gaps and team contributions.
+- [ ] Confirm final requirements changes and known gaps. Team contribution/handoff confirmations completed Nov 30, 2026.
 - [ ] Link the final milestone report, demo evidence and reviewed documentation in issue #62; close only after acceptance criteria are satisfied.
 
 | Evidence | Final value (fill at sign-off) |
@@ -87,7 +87,7 @@ Use the [project board](https://github.com/users/RianaMalhotra/projects/1), [mer
 | Vercel revision / Render revision | Both `3ee55b6` (Nov 28, maintainer-reported) |
 | Smoke check / staff verification | 7/7 smoke checks passed Nov 28; prior staff verification Nov 26; final-release staff recheck pending |
 | Demo recording / screenshots | Pending |
-| Final milestone report / contribution confirmation | Pending |
+| Final milestone report / contribution confirmation | Final milestone report pending; all four team members' contribution/handoff confirmations reported complete Nov 30, 2026 |
 
 ## 8. Evidence reconciliation — November 28, 2026
 
@@ -145,9 +145,9 @@ Record actual outcomes as Pass, Fail, or Not run; attach dated screenshots or re
 
 | Member | Contribution summary and handoff confirmation |
 | --- | --- |
-| Riana Malhotra | Pending individual confirmation |
-| Karen Mahrous | Pending individual confirmation |
-| Ireen Cheralody | Pending individual confirmation |
-| Faria Samanta Akbar | Pending individual confirmation |
+| Riana Malhotra | Confirmed — individual contribution summary and outstanding handoff ownership reviewed (team confirmation reported Nov 30, 2026). |
+| Karen Mahrous | Confirmed — individual contribution summary and outstanding handoff ownership reviewed (team confirmation reported Nov 30, 2026). |
+| Ireen Cheralody | Confirmed — individual contribution summary and outstanding handoff ownership reviewed (team confirmation reported Nov 30, 2026). |
+| Faria Samanta Akbar | Confirmed — individual contribution summary and outstanding handoff ownership reviewed (team confirmation reported Nov 30, 2026). |
 
-Final release sign-off remains pending until the team confirms the final deployed revisions after integration, demo execution and review. Do not close #62 based on this evidence template alone.
+All four contribution/handoff confirmations were reported complete by the project lead on Nov 30, 2026; this is a team-reported record, not independently collected individual signatures. Final release sign-off remains pending for final deployed revision checks, demo execution and review. Do not close #62 based on this evidence template alone.
