@@ -70,3 +70,34 @@ h2 {
     height: 75vh;
   }
 }
+
+/* EmberWatch global scrollbar styling */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #986344 #1c1d1e;
+}
+
+/* Chrome, Edge, and Safari */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #1c1d1e;
+  border-radius: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #76513b;
+  border: 2px solid #1c1d1e;
+  border-radius: 10px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #d18455;
+}
+
+*::-webkit-scrollbar-corner {
+  background: #1c1d1e;
+}
