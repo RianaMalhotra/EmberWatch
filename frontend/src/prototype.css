@@ -15,7 +15,7 @@
   display:flex;
   justify-content:space-between;
   align-items:center;
-  padding:0 clamp(18px,4vw,68px);
+  padding: 0 clamp(12px, 1.5vw, 15px);
   border-bottom:4px solid #d7a35b
 }
 
@@ -2229,3 +2229,37 @@
   min-height: 0;
   overflow-y: auto;
 }
+
+/* Remove coloured outlines from all EmberWatch navigation controls */
+.ew-brand-button,
+.ew-top-nav button,
+.ew-menu-toggle,
+.ew-navigation button,
+.ew-mobile-primary-nav button {
+  border-color: transparent !important;
+}
+
+/* Keep navigation outlines invisible on hover as well */
+.ew-brand-button:hover,
+.ew-top-nav button:hover,
+.ew-menu-toggle:hover,
+.ew-navigation button:hover,
+.ew-mobile-primary-nav button:hover {
+  border-color: transparent !important;
+}
+
+/* Keep EmberWatch brand button visually static */
+.ew-brand-button {
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  filter: none !important;
+}
+
+.ew-brand-button:hover,
+.ew-brand-button:focus {
+  background: transparent !important;
+  filter: none !important;
+  box-shadow: none !important;
+}
+
