@@ -404,3 +404,9 @@ h2 {
     flex-wrap: wrap;
   }
 }
+
+.ew-home-edition {
+  display: block;
+  width: 100%;
+  text-align: center;
+}

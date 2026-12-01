@@ -530,13 +530,13 @@ function AppContent() {
       <main className="ew-main" id="ew-main-content" tabIndex={-1}>
       {page === "home" && <section className={`ew-home ew-home-inferno ${homeMotion ? "ew-home-motion-on" : "ew-home-motion-off"}`} aria-label="EmberWatch home">
         <div className="ew-home-spark-field" aria-hidden="true">{Array.from({length:28},(_,i)=><i key={i} style={{"--spark-x":`${(i*37+13)%100}%`,"--spark-delay":`${-(i*0.73)%11}s`,"--spark-duration":`${4+(i%6)*.9}s`,"--spark-drift":`${(i%2?1:-1)*(20+i%5*18)}px`,"--spark-size":`${2+(i%4)}px`}} />)}</div>
-        <div className="ew-home-hero"><button className="ew-home-motion-toggle" type="button" aria-pressed={homeMotion} onClick={() => setHomeMotion(v => !v)}>{homeMotion ? "✦ Reduce animations" : "✦ Enable animations"}</button>
+        <div className="ew-home-hero">
           <div className="ew-home-status"><span className="ew-home-status-dot" /> WILDFIRE INTELLIGENCE PLATFORM <span className="ew-home-status-divider">/</span> CANADA</div>
           <span className="ew-home-edition">SATELLITE OBSERVATIONS <span>✦</span> ENVIRONMENTAL INSIGHTS <span>✦</span> ML RESEARCH</span>
           <h1>WATCH THE <em>WILDFIRE.</em><br /><span>READ THE SIGNALS.</span></h1>
           <p>From satellite hotspots to environmental risk and experimental machine learning—explore the data behind Canada's changing wildfire landscape.</p>
           <form className="ew-home-place-search" role="search" onSubmit={(event) => { event.preventDefault(); if (placeMatches.length) choosePlace(placeMatches[0]); else { const match = riskAreas.find((area) => (area.name ?? "").toLowerCase().includes(search.trim().toLowerCase())); if (match && search.trim()) selectArea(match); else navigateTo("explore"); } }}><label htmlFor="ew-home-location">Check a location</label><div className="ew-home-place-row"><input id="ew-home-location" type="search" value={search} onChange={(event) => {setSearch(event.target.value);setSearchedPlace(null);}} placeholder="Search a Canadian city or monitored area" autoComplete="off" /><button type="submit">Find on map →</button></div>{search.trim().length >= 2 && <div className="ew-home-place-results" aria-label="Location suggestions" aria-live="polite">{!placeLoading && !placeError && !placeMatches.length && !riskAreas.some(area => (area.name ?? "").toLowerCase().includes(search.trim().toLowerCase())) && <span>No matching locations. Try another Canadian city or province.</span>}{placeLoading && <span>Searching locations…</span>}{placeError && <span>{placeError} <button type="button" onClick={() => setPlaceRetry(n => n + 1)}>Retry search</button></span>}{placeMatches.map((place) => <button type="button" key={place.id} onClick={() => choosePlace(place)}>{place.name}{place.admin1 ? `, ${place.admin1}` : ""}</button>)}{riskAreas.filter((area) => (area.name ?? "").toLowerCase().includes(search.trim().toLowerCase())).slice(0, 4).map((area) => <button type="button" key={`area-${area.id}`} onClick={() => selectArea(area)}>{area.name} · monitored area</button>)}</div>}</form>
-          <p className="ew-selection-disclaimer">New here? Search a Canadian location, inspect risk and satellite observations, or ask Ash for a guided tour. Risk scores are available only for monitored areas.</p><div className="ew-home-actions"><button type="button" className="ew-secondary-action" onClick={() => window.dispatchEvent(new Event("emberwatch:guide"))}>How to use EmberWatch · Ask Ash</button><button type="button" onClick={() => navigateTo("explore")}>Explore wildfire map <span aria-hidden="true">↗</span></button><button type="button" className="ew-secondary-action" onClick={() => navigateTo("forecast")}>Explore ML outlook <span aria-hidden="true">→</span></button></div>
+          <p className="ew-selection-disclaimer">New here? Search a Canadian location, inspect risk and satellite observations, or ask Ash for a guided tour. Risk scores are available only for monitored areas.</p><div className="ew-home-actions"><button type="button" className="ew-secondary-action" onClick={() => window.dispatchEvent(new Event("emberwatch:guide"))}>How to Use EmberWatch · Ask Ash</button></div>
           <div className="ew-home-trust"><span><b>01</b> SATELLITE DETECTIONS</span><span><b>02</b> RISK ASSESSMENTS</span><span><b>03</b> EXPERIMENTAL ML</span></div>
           <p className="ew-home-caution">Research and educational prototype · Not an emergency alert or evacuation service</p>
         </div>
@@ -972,7 +972,7 @@ function AppContent() {
               </ul>
               <p>Model: {selectedArea.model_version ?? "Unavailable"}. Factor scores and weights are provisional; this is not a validated real-time fire forecast.</p>
 
-              </div>}<button type="button" className="ew-clear-selection" onClick={() => { setSelectedArea(null); setShowFullDetails(false); setSearchExpanded(true); setView("dashboard"); }}>Clear selection</button>
+              </div>}
             </>
           )}
         </div></aside></div>
@@ -1005,7 +1005,15 @@ function AppContent() {
         </section>
 
       </div></main>
-      <AshDetective areas={riskAreas} detections={detectionResult?.detections ?? []} selectedArea={selectedArea} searchedPlace={searchedPlace} currentPage={page} />
+      <AshDetective
+        areas={riskAreas}
+        detections={detectionResult?.detections ?? []}
+        selectedArea={selectedArea}
+        searchedPlace={searchedPlace}
+        currentPage={page}
+        homeMotion={homeMotion}
+        setHomeMotion={setHomeMotion}
+      />
     </div>
   );
 }

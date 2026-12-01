@@ -1034,7 +1034,7 @@
 .ew-home-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
 .ew-home-actions button,.ew-primary-action { cursor:pointer; padding:15px 24px; border:1px solid #ff995e; background:linear-gradient(120deg,#e25e2c,#ffa052); color:#17100d; font-weight:800; border-radius:11px; font-size:14px; box-shadow:0 12px 35px #ef69362c; }
 .ew-home-actions button:hover,.ew-primary-action:hover { filter:brightness(1.13); transform:translateY(-2px); }
-.ew-home-actions .ew-secondary-action { background:#221e20; color:#ffe4d3; border-color:#80503a; box-shadow:none; }
+.ew-home-actions .ew-secondary-action { background:#221e20; color:#ffe4d3; border-color:#80503a; box-shadow:none;}
 .ew-home-caution { color:#b5a49b; font-size:12px; margin-top:28px; line-height:1.5; }
 .ew-home-preview { position:relative; background:linear-gradient(145deg,#3d2623b8,#171d25ee); border:1px solid #81513a; border-radius:24px; padding:32px; overflow:hidden; box-shadow:0 35px 80px #0006; }
 .ew-home-orbit { height:180px; display:grid; place-items:center; background:radial-gradient(circle,#fb703f25,transparent 65%); }
@@ -1568,7 +1568,7 @@
 
 
 /* EmberWatch interaction polish: consistent rounded button interactions. */
-.ew-app button:not(:disabled) {
+.ew-app button:not(:disabled):not(.ash-launcher) {
   border-radius: 10px;
   padding-left: 14px;
   padding-right: 14px;
@@ -1615,7 +1615,25 @@
 .ew-home-inferno::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse 55% 60% at 90% 45%,rgba(215,57,27,.17),transparent 74%),radial-gradient(ellipse 45% 45% at 8% 82%,rgba(255,135,43,.12),transparent 75%)}
 .ew-home-inferno::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.27;background-image:linear-gradient(rgba(247,146,83,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(247,146,83,.06) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,transparent,black 60%)}
 .ew-home-inferno .ew-home-hero{position:relative;z-index:2}
-.ew-home-status{display:inline-flex;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 15px;border:1px solid #a65a3b;background:rgba(117,49,32,.23);border-radius:50px;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.11em;font-weight:700;color:#ffce9c}
+.ew-home-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  gap: 10px;
+  padding: 10px 15px;
+  border: 1px solid #a65a3b;
+  background: rgba(117,49,32,.23);
+  border-radius: 50px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  letter-spacing: .11em;
+  font-weight: 700;
+  color: #ffce9c;
+}
 .ew-home-status-dot{height:8px;width:8px;background:#ff9c4c;border-radius:50%;box-shadow:0 0 0 4px #ff8a3b1a,0 0 15px #ff9b4a;animation:ew-home-glow 2.5s ease-in-out infinite}
 .ew-home-status-divider{color:#af7057}
 .ew-home-edition{display:block;margin-top:34px;color:#dc956f;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.12em;font-weight:650}
@@ -1624,13 +1642,47 @@
 .ew-home-inferno .ew-home-hero h1 em{font-style:normal;background:linear-gradient(110deg,#ff6846 3%,#ffad4d 62%,#ffe19a);background-clip:text;-webkit-background-clip:text;color:transparent}
 .ew-home-inferno .ew-home-hero h1>span{color:#fff1e4}
 .ew-home-inferno .ew-home-hero>p:not(.ew-home-caution){font-size:clamp(16px,1.5vw,20px);max-width:625px;line-height:1.7;color:#e4c9b9}
-.ew-home-inferno .ew-home-actions{margin-top:32px}
+.ew-home-inferno .ew-home-actions{
+  margin-top:32px;
+  display:flex;
+  width:100%;
+}
+.ew-home-inferno .ew-home-actions .ew-secondary-action{
+  flex:1;
+  width:100%;
+}
 .ew-home-inferno .ew-home-actions button{padding:17px 24px;border-radius:12px;box-shadow:0 12px 30px rgba(224,77,30,.25);font-size:14px}
 .ew-home-inferno .ew-home-actions .ew-secondary-action{background:rgba(51,30,30,.86);color:#ffe1c9;border-color:#a86a47;box-shadow:inset 0 1px 0 #ffffff13}
-.ew-home-trust{display:flex;flex-wrap:wrap;gap:18px;margin-top:43px;padding-top:23px;border-top:1px solid #7844326b;color:#bba092;font:600 10px "IBM Plex Mono",monospace;letter-spacing:.055em}
-.ew-home-trust span{display:flex;align-items:center;gap:9px}
+.ew-home-trust{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:18px;
+  margin-top:43px;
+  padding-top:23px;
+  border-top:1px solid #7844326b;
+  color:#bba092;
+  font:600 10px "IBM Plex Mono",monospace;
+  letter-spacing:.055em;
+  text-align:center;
+}
+
+.ew-home-trust span{
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
 .ew-home-trust b{font-size:18px;color:#f5a76b}
-.ew-home-inferno .ew-home-caution{font-size:12px;color:#c6a99a;margin-top:24px}
+
+.ew-home-inferno .ew-home-caution{
+  font-size:12px;
+  color:#c6a99a;
+  margin-top:24px;
+  text-align:center;
+}
+
 .ew-home-inferno .ew-home-preview{position:relative;z-index:1;padding:22px 25px 26px;border:1px solid #a45b3d;border-radius:25px;background:linear-gradient(155deg,rgba(75,36,31,.92),rgba(26,21,27,.98) 65%);box-shadow:0 35px 90px #0009,0 0 65px rgba(232,72,26,.09),inset 0 1px 0 #ffd5a321}
 .ew-home-visual{height:285px;position:relative;display:grid;place-items:center;overflow:hidden;border-radius:17px;background:radial-gradient(ellipse 45% 45% at 50% 67%,rgba(255,166,58,.34),transparent 90%),radial-gradient(ellipse 65% 85% at 50% 75%,rgba(213,47,26,.36),transparent 70%),linear-gradient(160deg,#311a22,#1a171e);border:1px solid #8c4d35}
 .ew-home-visual::before{content:"";position:absolute;inset:0;opacity:.22;background-image:linear-gradient(#ffc17420 1px,transparent 1px),linear-gradient(90deg,#ffc17420 1px,transparent 1px);background-size:30px 30px}
@@ -1690,7 +1742,24 @@
 
 /* Command-center refinement: atmospheric smoke, radar sweep, live metrics, premium cards. */
 .ew-home-inferno .ew-home-hero::before{content:"";position:absolute;z-index:-1;pointer-events:none;left:-8%;right:0;top:6%;height:65%;background:radial-gradient(ellipse at 65% 65%,rgba(219,65,31,.2),transparent 70%);filter:blur(28px);animation:ew-smoke 11s ease-in-out infinite alternate}
-.ew-home-motion-toggle{display:inline-flex;align-items:center;gap:6px;background:#2e2224!important;color:#ffd3a3!important;border:1px solid #a2694a!important;border-radius:100px!important;font-size:11px!important;padding:8px 13px!important;cursor:pointer;box-shadow:none!important;margin-bottom:20px}
+.ew-home-motion-control {
+  margin-top: 12px;
+}
+
+.ew-home-motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #2e2224 !important;
+  color: #ffd3a3 !important;
+  border: 1px solid #a2694a !important;
+  border-radius: 100px !important;
+  font-size: 11px !important;
+  padding: 8px 13px !important;
+  cursor: pointer;
+  box-shadow: none !important;
+  margin: 0;
+}
 .ew-home-motion-toggle:focus-visible{outline:2px solid #ffcb7c;outline-offset:3px}
 .ew-home-radar-sweep{position:absolute;width:250px;height:250px;left:50%;top:49%;border-radius:50%;transform:translate(-50%,-50%);background:conic-gradient(from 0deg,transparent 0deg,transparent 305deg,rgba(255,162,66,.02) 315deg,rgba(255,155,69,.24) 350deg,rgba(255,204,122,.5) 359deg,transparent 360deg);mask-image:radial-gradient(circle,transparent 0 20%,black 21%);animation:ew-radar-rotate 9s linear infinite}
 .ew-home-radar-points{position:absolute;inset:0;pointer-events:none}
@@ -1709,7 +1778,7 @@
 @keyframes ew-smoke{from{opacity:.35;transform:translate(-12px,10px) scale(1)}to{opacity:.85;transform:translate(15px,-14px) scale(1.1)}}
 .ew-home-motion-off .ew-home-spark-field i,.ew-home-motion-off .ew-home-fire-sparks i{display:none!important}
 .ew-home-motion-off .ew-home-flame,.ew-home-motion-off .ew-home-fire-halo,.ew-home-motion-off .ew-home-status-dot,.ew-home-motion-off .ew-home-radar-sweep,.ew-home-motion-off .ew-home-radar-points i,.ew-home-motion-off .ew-home-hero::before{animation:none!important}
-@media(max-width:550px){.ew-home-intelligence{grid-template-columns:1fr}.ew-home-intelligence>div{padding:12px 15px}.ew-home-motion-toggle{margin-bottom:14px}}
+@media(max-width:550px){.ew-home-intelligence{grid-template-columns:1fr}.ew-home-intelligence>div{padding:12px 15px}.ew-home-motion-toggle{margin-bottom: 20px}}
 @media(prefers-reduced-motion:reduce){.ew-home-inferno .ew-home-radar-sweep,.ew-home-inferno .ew-home-radar-points i,.ew-home-inferno .ew-home-hero::before{animation:none!important}.ew-home-inferno .ew-feature-tiles button,.ew-home-inferno .ew-feature-tiles button::before{transition:none!important}}
 
 
@@ -1826,7 +1895,14 @@
 
 
 /* Location-first entry and compact assessment actions */
-.ew-home-place-search{position:relative;z-index:5;width:min(100%,560px);margin:24px 0 14px;text-align:left}
+.ew-home-place-search {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: none;
+  margin: 24px 0 14px;
+  text-align: left;
+}
 .ew-home-place-search>label{display:block;margin-bottom:8px;color:#f8e6d3;font-weight:700;font-size:.88rem}
 .ew-home-place-row{display:flex;gap:8px;align-items:stretch}
 .ew-home-place-row input{flex:1;min-width:0;border:1px solid #986849;border-radius:10px;padding:13px 15px;background:#201a1a;color:#fff;font:inherit}
