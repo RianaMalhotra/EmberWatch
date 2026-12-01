@@ -233,8 +233,3 @@
   filter: invert(76%) sepia(32%) saturate(700%) hue-rotate(329deg) brightness(105%);
 }
 
-@media (max-width: 650px) {
-  .ew-app .ew-history input[type="date"] {
-    min-height: 48px;
-  }
-}
