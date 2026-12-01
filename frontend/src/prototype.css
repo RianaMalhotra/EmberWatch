@@ -2025,7 +2025,12 @@
 /* Consistent secondary controls and compact mobile map actions */
 .ew-clear-selection,.ew-search-count button{border:1px solid #c38b62;border-radius:8px;background:#362521;color:#fff0e4;padding:9px 12px;font:inherit;cursor:pointer}
 .ew-clear-selection:hover,.ew-search-count button:hover{background:#57382b}
-.ew-clear-selection{margin-bottom:8px}
+.ew-clear-selection {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 8px;
+}
 @media(max-width:600px){.ew-map-controls-toggle,.ew-search-collapse,.ew-clear-selection,.ash-guide-launcher{min-height:44px}.ew-map-controls-content{overscroll-behavior:contain}.ew-side-panel{min-width:0}.ew-analytics-table-wrap{max-width:100%;overflow-x:auto}.ash-shell .ash-panel{width:min(360px,calc(100vw - 24px));max-height:70dvh}}
 
 /* Compact first-use guidance, consistent with the existing map palette. */
@@ -2065,3 +2070,162 @@
 
 /* P2: readable feature descriptions and platform stat captions. */
 .ew-home-inferno .ew-feature-tiles button>span:nth-child(2),.ew-home-inferno .ew-home-intelligence>div :is(span,small,p){font-size:14px;line-height:1.5;color:#e1cfc2;overflow-wrap:anywhere}
+
+/* Explore search panel spacing and border cleanup */
+.ew-explore-page:not(.ew-page-hidden) .ew-map-first .ew-search-collapse {
+  margin-bottom: 10px;
+}
+
+.ew-explore-page:not(.ew-page-hidden) .ew-map-first .ew-locations-heading {
+  margin-top: 8px;
+}
+
+.ew-explore-page:not(.ew-page-hidden) .ew-map-first .ew-panel-top {
+  border-bottom: 0;
+}
+
+/* Explore sidebar: three independent scrolling levels */
+
+/* 1. Overall sidebar: scroll between Find a Place and Area Assessment */
+.ew-explore-page:not(.ew-page-hidden) .ew-map-side-window {
+  height: clamp(520px, 76dvh, 900px) !important;
+  max-height: clamp(520px, 76dvh, 900px) !important;
+  min-height: 0;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* Sidebar fills the outer container in the default state */
+.ew-explore-page:not(.ew-page-hidden) .ew-map-first .ew-side-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
+  min-height: 0;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Default state: preserve the existing search layout */
+.ew-explore-page:not(.ew-page-hidden) .ew-map-first .ew-panel-top {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ew-explore-page:not(.ew-page-hidden) .ew-map-first .ew-search-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Hide search controls when collapsed */
+.ew-explore-page:not(.ew-page-hidden) .ew-map-first .ew-panel-top .ew-search-body-hidden {
+  display: none !important;
+}
+
+/* Preserve the monitored-area list scrolling in the default state */
+.ew-explore-page:not(.ew-page-hidden) .ew-map-first .ew-area-list {
+  flex: 1;
+  min-height: 0;
+  max-height: none !important;
+  overflow-y: auto !important;
+  overflow-x: hidden;
+  width: 100%;
+  box-sizing: border-box;
+  grid-auto-rows: max-content;
+  align-content: start;
+}
+
+/* Keep the information disclosure beneath the list */
+.ew-explore-page:not(.ew-page-hidden) .ew-map-first .ew-search-footnote {
+  flex: 0 0 auto;
+  margin-top: 12px;
+}
+
+/* Selected state: let the sidebar grow beyond its visible height */
+.ew-explore-page:not(.ew-page-hidden) .ew-map-first .ew-side-panel.ew-has-selection {
+  flex: 0 0 auto;
+  height: auto;
+  overflow: visible;
+}
+
+/* 2. Find a Place: scroll the entire search section */
+.ew-explore-page:not(.ew-page-hidden) .ew-map-first .ew-side-panel.ew-has-selection .ew-panel-top {
+  display: flex;
+  flex: 0 0 auto;
+  height: auto;
+  max-height: 55dvh;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Search content expands naturally inside its scrollable section */
+.ew-explore-page:not(.ew-page-hidden) .ew-map-first .ew-side-panel.ew-has-selection .ew-search-body {
+  display: flex;
+  flex: 0 0 auto;
+  min-height: 0;
+  overflow: visible;
+}
+
+/* No separate monitored-area scrollbar in the selected state */
+.ew-explore-page:not(.ew-page-hidden) .ew-map-first .ew-side-panel.ew-has-selection .ew-area-list {
+  flex: 0 0 auto;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* 3. Area Assessment: keep its independent scrollbar */
+.ew-explore-page:not(.ew-page-hidden) .ew-map-first .ew-side-panel.ew-has-selection .ew-detail-panel {
+  flex: 0 0 auto;
+  height: auto;
+  max-height: 55dvh;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* Keep the risk-details button inside the assessment panel */
+.ew-map-first .ew-side-panel .ew-details-button {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* When search is hidden, let Area Assessment fill the sidebar */
+.ew-explore-page:not(.ew-page-hidden)
+.ew-map-first
+.ew-side-panel.ew-has-selection:has(.ew-search-body-hidden) {
+  flex: 1 1 auto;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ew-explore-page:not(.ew-page-hidden)
+.ew-map-first
+.ew-side-panel.ew-has-selection:has(.ew-search-body-hidden) .ew-panel-top {
+  flex: 0 0 auto;
+  max-height: none;
+  overflow: visible;
+}
+
+.ew-explore-page:not(.ew-page-hidden)
+.ew-map-first
+.ew-side-panel.ew-has-selection:has(.ew-search-body-hidden) .ew-detail-panel {
+  flex: 1 1 0;
+  height: auto;
+  max-height: none;
+  min-height: 0;
+  overflow-y: auto;
+}

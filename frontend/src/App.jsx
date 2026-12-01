@@ -482,6 +482,7 @@ function AppContent() {
     navigateTo("explore");
     setSelectedArea(area);
     setDetailsExpanded(false);
+    setSearchExpanded(false);
     setSelectedDetection(null);
     setSearchedPlace(null);
     setShowFullDetails(false);
@@ -498,7 +499,17 @@ function AppContent() {
     <div className={`ew-app ew-view-${view}`}>
       <header className="ew-header">
         <div className="ew-header-left">
-        {page === "explore" && view !== "dashboard" && <button className="ew-nav-back" type="button" onClick={() => { if(view === "risk") {setView("information");setShowFullDetails(false);} else {setView("dashboard");setSelectedArea(null);setSelectedDetection(null);} }}>← Back</button>}
+        {page === "explore" && view !== "dashboard" && <button className="ew-nav-back" type="button" onClick={() => {
+          if (view === "risk") {
+            setView("information");
+            setShowFullDetails(false);
+          } else {
+            setView("dashboard");
+            setSelectedArea(null);
+            setSelectedDetection(null);
+            setSearchExpanded(true);
+          }
+        }}>← Back</button>}
         <button type="button" className="ew-brand ew-brand-button" aria-label="Go to EmberWatch home" onClick={() => {navigateTo("home");setView("dashboard");}}>
         <span className="ew-brand-icon" aria-hidden="true">🔥</span>
         <span>EMBER<span className="ew-brand-accent">WATCH</span>
@@ -810,8 +821,19 @@ function AppContent() {
         {historicalMap && <aside className="ew-map-side-window" aria-label="Historical map legend"><div className="ew-side-panel"><div className="ew-panel-top"><div className="ew-locations-heading"><h2 style={{ color: "#ffcea5" }}>Historical map</h2></div><p>{historicalMap.records.length} records</p><p>{historicalMap.query.start.slice(0, 10)} to {new Date(Date.parse(historicalMap.query.end) - 86400000).toISOString().slice(0, 10)} (UTC)</p><details open><summary>Map legend</summary><p><span aria-hidden="true" style={{color:"#38bdf8"}}>●</span> Satellite detections</p><p><span aria-hidden="true" style={{color:"#c084fc"}}>●</span> Community reports</p><p>Past observations, not current fire risk.</p>{historicalMap.truncated && <p>Results limited. Narrow your search to see more.</p>}</details><div className="ew-analytics-actions"><button type="button" onClick={() => setHistoricalMap(null)}>Return to current map</button></div></div></div></aside>}
         <div style={historicalMap ? { display: "none" } : undefined} className="ew-map-side-window" aria-label="Location search and details">
         <aside className={`ew-side-panel ${selectedArea || selectedDetection || searchedPlace ? "ew-has-selection" : ""} ${detailsExpanded ? "ew-sheet-expanded" : ""}`}>
-          <div className="ew-panel-top">{(selectedArea || selectedDetection || searchedPlace) && <button type="button" className="ew-clear-selection" onClick={() => { setSelectedArea(null); setSelectedDetection(null); setSearchedPlace(null); setSearch(""); setPlaceMatches([]); setSuggestionIndex(-1); setShowFullDetails(false); setView("dashboard"); }}>Clear current selection</button>}<button type="button" className="ew-search-collapse" aria-expanded={searchExpanded} onClick={() => setSearchExpanded((v) => !v)}>{searchExpanded ? "− Hide search" : "⌕ Search places"}</button><div className={searchExpanded ? "ew-search-body" : "ew-search-body ew-search-body-hidden"}>
-          <div className="ew-locations-heading"><h2>Find a place</h2><span className="ew-section-meta">Canada</span></div>
+        <div className="ew-panel-top">
+          {(selectedArea || selectedDetection || searchedPlace) && (
+            <button
+              type="button"
+              className="ew-search-collapse"
+              aria-expanded={searchExpanded}
+              onClick={() => setSearchExpanded((v) => !v)}
+            >
+              {searchExpanded ? "− Hide search" : "⌕ Search places"}
+            </button>
+          )}
+          <div className={searchExpanded ? "ew-search-body" : "ew-search-body ew-search-body-hidden"}>
+          <div className="ew-locations-heading"><h2>Find a place</h2></div>
           <label className="ew-search-label" htmlFor="ew-area-search">Search across Canada</label><p className="ew-search-hint">Select a suggestion or monitored area to see its available evidence. Unmonitored places do not have a modeled risk score.</p>
           <input id="ew-area-search" type="search" role="combobox" aria-label="Search Canadian locations" aria-autocomplete="list" aria-expanded={placeMatches.length > 0} aria-controls={placeMatches.length ? "ew-place-suggestions" : undefined} aria-activedescendant={placeMatches[suggestionIndex] ? `ew-place-${placeMatches[suggestionIndex].id}` : undefined} placeholder="Search anywhere in Canada..." value={search} onChange={(event) => { setSearch(event.target.value); setSuggestionIndex(-1); setShowAreaList(true); setSearchedPlace(null); if (view !== "dashboard") setView("dashboard"); }} onKeyDown={(event) => { if (event.key === "Escape") { setPlaceMatches([]); setSuggestionIndex(-1); } else if (["ArrowDown", "ArrowUp"].includes(event.key) && placeMatches.length) { event.preventDefault(); setSuggestionIndex(i => event.key === "ArrowDown" ? (i + 1) % placeMatches.length : (i <= 0 ? placeMatches.length - 1 : i - 1)); } else if (event.key === "Enter") { event.preventDefault(); if (placeMatches.length > 0) choosePlace(placeMatches[suggestionIndex] ?? placeMatches[0]); else if (filteredAreas.length > 0) selectArea(filteredAreas[0]); setSuggestionIndex(-1); } }} />
           {placeLoading && <p className="ew-search-count" role="status">Finding places...</p>}
@@ -850,7 +872,7 @@ function AppContent() {
             </>
           ) : (
             <>
-              <div className="ew-detail-heading"><div><span className="ew-overline">AREA ASSESSMENT</span><h2>{selectedArea.name ?? `Area ${selectedArea.id}`}</h2></div><button type="button" className="ew-back-button" onClick={() => { setSelectedArea(null); setShowFullDetails(false); setView("dashboard"); }}>← Back</button></div>
+              <div className="ew-detail-heading"><div><span className="ew-overline">AREA ASSESSMENT</span><h2>{selectedArea.name ?? `Area ${selectedArea.id}`}</h2></div><button type="button" className="ew-back-button" onClick={() => {   setSelectedArea(null); setShowFullDetails(false); setSearchExpanded(true); setView("dashboard"); }}>← Back</button></div>
 
               <div className="ew-selection-actions"><button type="button" onClick={() => navigateTo("forecast")}>Explore available forecasts →</button><button type="button" onClick={() => navigateTo("lab")}>Compare areas →</button></div>
               <p className="ew-selection-disclaimer">Risk estimates are experimental. Satellite hotspots are observations, not confirmed fires or official emergency alerts.</p>
@@ -916,7 +938,7 @@ function AppContent() {
               </ul>
               <p>Model: {selectedArea.model_version ?? "Unavailable"}. Factor scores and weights are provisional; this is not a validated real-time fire forecast.</p>
 
-              </div>}<button type="button" className="ew-clear-selection" onClick={() => { setSelectedArea(null); setShowFullDetails(false); setView("dashboard"); }}>Clear selection</button>
+              </div>}<button type="button" className="ew-clear-selection" onClick={() => { setSelectedArea(null); setShowFullDetails(false); setSearchExpanded(true); setView("dashboard"); }}>Clear selection</button>
             </>
           )}
         </div></aside></div>
