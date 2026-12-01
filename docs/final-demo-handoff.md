@@ -146,12 +146,9 @@ Record actual outcomes as Pass, Fail, or Not run; attach dated screenshots or re
 
 | Member | Contribution summary and handoff confirmation |
 | --- | --- |
-| Riana Malhotra | PRs created: #14, #15, #16, #32, #33, #34, #35, #40, #41, #42, #70, #71, #72, #78, #80, #81, #82, #83, #84, #85, #86, #87, #91, #92, #96, #97, #98, #104, #107, #108, #109, #110, #112, #113, #115, #121
-
-Closed issues assigned to me: #2, #4, #12, #20, #22, #29, #30, #43, #46, #50, #53, #58, #62, #63, #95
-Confirmed — individual contribution summary and outstanding handoff ownership reviewed (team confirmation reported Nov 30, 2026). |
+| Riana Malhotra | **PRs created (36):** #14, #15, #16, #32, #33, #34, #35, #40, #41, #42, #70, #71, #72, #78, #80, #81, #82, #83, #84, #85, #86, #87, #91, #92, #96, #97, #98, #104, #107, #108, #109, #110, #112, #113, #115, #121. <br><br> **Closed assigned issues (15):** #2, #4, #12, #20, #22, #29, #30, #43, #46, #50, #53, #58, #62, #63, #95. <br><br> **Confirmed** — Individual contribution summary and outstanding handoff ownership reviewed (team confirmation reported Nov 30, 2026). |
 | Karen Mahrous | |
 | Ireen Cheralody | |
-| Faria Samanta Akbar |  |
+| Faria Samanta Akbar | |
 
 All four contribution/handoff confirmations were reported complete by the project lead on Nov 30, 2026; this is a team-reported record, not independently collected individual signatures. Final release sign-off remains pending for final deployed revision checks, demo evidence attachment and review. All eight demo steps were reported passed by the team on Nov 30, 2026; these outcomes were not independently rerun for this documentation update. Do not close #62 based on this evidence template alone.
