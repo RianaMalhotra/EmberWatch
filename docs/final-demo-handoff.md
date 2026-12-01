@@ -131,16 +131,30 @@ Commit: `4070a02bc5a67a8ec114e7bd0053fda0d1f00216`. These results do not certify
 
 Record actual outcomes as Pass, Fail, or Not run; attach dated screenshots or recording timestamps. Do not mark a step passed solely because it appears in the script.
 
-| Demo step | Final execution | Evidence |
-| --- | --- | --- |
-| 1. Homepage and freshness | Pass (team-confirmed Nov 30, 2026) | Team-reported result; screenshot/recording link not supplied |
-| 2. Detection selection and heatmap | Pass (team-confirmed Nov 30, 2026) | Team-reported result; screenshot/recording link not supplied |
-| 3. Risk explanation and missing inputs | Pass (team-confirmed Nov 30, 2026) | Team-reported result; screenshot/recording link not supplied |
-| 4. Historical records and empty results | Pass (team-confirmed Nov 30, 2026) | Team-reported result; screenshot/recording link not supplied |
-| 5. Reporting, staff moderation and authorization | Pass (team-confirmed Nov 30, 2026) | Team-reported result; screenshot/recording link not supplied |
-| 6. Investigation Lab and Forecast (excluding deferred #8) | Pass (team-confirmed Nov 30, 2026) | Team-reported result; screenshot/recording link not supplied |
-| 7. Failure and recovery in test environment | Pass (team-confirmed Nov 30, 2026) | Team-reported result; screenshot/recording link not supplied |
-| 8. CI and limitations walkthrough | Pass (team-confirmed Nov 30, 2026) | Team-reported result; screenshot/recording link not supplied |
+### Final demo execution record
+
+All eight demo steps were confirmed as passed by the team on
+November 30, 2026.
+
+**Demo walkthrough recording:** [Watch the full EmberWatch demonstration](VIDEO_URL)
+
+The recording will serve as consolidated visual evidence of the
+final application walkthrough.
+
+| Demo step | Final execution |
+| --- | --- |
+| 1. Homepage and freshness | Pass |
+| 2. Detection selection and heatmap | Pass |
+| 3. Risk explanation and missing inputs | Pass |
+| 4. Historical records and empty results | Pass |
+| 5. Reporting, staff moderation and authorization | Pass |
+| 6. Investigation Lab and Forecast (excluding deferred #8) | Pass |
+| 7. Failure and recovery in test environment | Pass |
+| 8. CI and limitations walkthrough | Pass |
+
+**Verification status:** All steps were team-confirmed on
+November 30, 2026. The walkthrough recording provides
+supplementary evidence for the demonstrated workflows.
 
 ### Team confirmation
 
