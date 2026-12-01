@@ -1164,7 +1164,15 @@
 .ew-report-cta:focus-visible { outline:2px solid #ffb99b; outline-offset:3px; }
 .ew-report-cta span { font-size:17px; }
 .ew-report-disclaimer { color:#c3ada4; font-size:12px; }
-.ew-report-panel { margin:0 0 18px; padding:17px; border:1px solid #82443c; border-radius:14px; background:rgba(34,29,32,.94); }
+.ew-report-panel {
+  width: min(560px, calc(100% - 24px));
+  margin: 0 0 18px;
+  padding: 17px;
+  box-sizing: border-box;
+  border: 1px solid #82443c;
+  border-radius: 14px;
+  background: rgba(34,29,32,.94);
+}
 @media(max-width:680px) { .ew-report-cta { width:100%; } .ew-report-disclaimer { font-size:11px; } .ew-report-panel { padding:12px; } }
 
 
