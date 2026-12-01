@@ -1818,7 +1818,18 @@
 
 /* Understand Risk — illustrated field-guide redesign */
 .ew-risk-editorial { max-width:1500px; padding:0 0 65px; }
-.ew-risk-hero { position:relative; isolation:isolate; min-height:470px; padding:38px clamp(22px,5vw,80px) 60px; overflow:hidden; border:1px solid #79462f; border-radius:18px; background:radial-gradient(ellipse at 78% 45%,#a13f29 0%,#56251f 36%,#201a1d 75%); }
+.ew-risk-hero {
+  position:relative;
+  isolation:isolate;
+  width:calc(100% - 70px);
+  margin:0 auto;
+  min-height:470px;
+  padding:38px clamp(22px,5vw,80px) 60px;
+  overflow:hidden;
+  border:1px solid #79462f;
+  border-radius:18px;
+  background:radial-gradient(ellipse at 78% 45%,#a13f29 0%,#56251f 36%,#201a1d 75%);
+}
 .ew-risk-sky { position:absolute; inset:0; overflow:hidden; z-index:-1; pointer-events:none; }
 .ew-risk-sun { position:absolute; width:290px; height:290px; right:14%; top:14%; border-radius:50%; background:radial-gradient(circle,#fca05a66 0%,#df5d3140 43%,transparent 72%); filter:blur(3px); }
 .ew-risk-mountain { position:absolute; left:-10%; width:125%; bottom:0; height:55%; clip-path:polygon(0 90%,10% 55%,19% 73%,31% 20%,40% 61%,53% 34%,65% 78%,77% 30%,88% 63%,100% 15%,100% 100%,0 100%); }
@@ -1828,7 +1839,20 @@
 .ew-risk-hero .ew-text-back { position:relative; z-index:1; color:#f3c6a8; margin:0 0 55px; }
 .ew-risk-kicker,.ew-risk-section-heading>span,.ew-risk-small-label,.ew-risk-note>span:first-child,.ew-risk-end>div>span { display:block; font-size:11px; font-weight:800; letter-spacing:.2em; color:#ffb17d; }
 .ew-risk-kicker-dot { display:inline-block; width:7px; height:7px; margin-right:9px; background:#ff8e47; border-radius:50%; box-shadow:0 0 12px #ff8e47; }
-.ew-risk-hero h1 { position:relative; max-width:850px; font-family:"Barlow Condensed",Impact,sans-serif; font-size:clamp(48px,7vw,98px); font-weight:900; letter-spacing:-.025em; line-height:.99; color:#fff2e5; margin:20px 0; text-shadow:0 4px 30px #0006; }
+.ew-risk-hero h1 {
+  position:relative;
+  max-width:850px;
+  padding:0;
+  font-family:"Barlow Condensed",Impact,sans-serif;
+  font-size:clamp(48px,7vw,98px);
+  font-weight:900;
+  letter-spacing:-.025em;
+  line-height:.99;
+  color:#fff2e5;
+  margin:20px 0;
+  text-shadow:0 4px 30px #0006;
+  text-align:left;
+}
 .ew-risk-hero h1 em { font-style:normal; color:#ff9b5d; }
 .ew-risk-hero>p { max-width:590px; color:#f1cbbb; font-size:clamp(15px,1.6vw,18px); line-height:1.65; }
 .ew-risk-hero-link { display:inline-flex; align-items:center; gap:28px; margin-top:18px; padding:12px 18px; background:#f18a48; border:1px solid #ffba7a; border-radius:8px; color:#24130f; font-weight:800; cursor:pointer; }
