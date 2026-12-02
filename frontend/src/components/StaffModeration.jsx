@@ -164,7 +164,7 @@ export default function StaffModeration({ onUpdated, onViewHistory, onClose }) {
               })
             }
           >
-            Save Status
+            Save status
           </button>
         </div>
         <div className="ew-staff-history-actions">
