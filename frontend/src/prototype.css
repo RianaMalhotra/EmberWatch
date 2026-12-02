@@ -2454,3 +2454,78 @@
     max-height: 70dvh !important;
   }
 }
+
+
+/* Explore: restrained operations-dashboard surfaces, scoped to this page. */
+.ew-explore-page .ew-page-heading h1 {
+  font-size: clamp(28px, 2.6vw, 38px);
+  letter-spacing: -.025em;
+}
+.ew-explore-page .ew-page-heading p { color: #c2c8ce; font-size: 13px; line-height: 1.55; }
+.ew-explore-page .ew-quick-guide-disclosure {
+  background: #1b2027; border: 1px solid #39434d; border-radius: 12px;
+  margin-bottom: 12px;
+}
+.ew-explore-page .ew-quick-guide-disclosure > summary { color: #e6e9ed; padding: 12px 16px; }
+.ew-explore-page .ew-quick-guide { margin: 0; padding: 0 12px 12px; gap: 8px; }
+.ew-explore-page .ew-quick-guide > div {
+  background: #242b33; border-color: #414b56; padding: 12px; border-radius: 8px;
+}
+.ew-explore-page .ew-quick-guide strong { color: #f0f2f5; }
+.ew-explore-page .ew-quick-guide span,
+.ew-explore-page .ew-search-hint { color: #c3cbd3; }
+.ew-explore-page .ew-quick-guide button:not(:disabled),
+.ew-explore-page .ew-map-first .ew-search-collapse:not(:disabled),
+.ew-explore-page .ew-map-first .ew-area-list-toggle:not(:disabled) {
+  background: #2b333d; border: 1px solid #59636e; color: #f2e5d9;
+  box-shadow: none; border-radius: 8px;
+}
+.ew-explore-page:not(.ew-page-hidden) .ew-map-first > .ew-map-column {
+  background: #171d24 !important; border-color: #46515d !important;
+  box-shadow: 0 8px 24px #0004 !important;
+}
+.ew-explore-page .ew-map-frame { border-color: #46515d !important; box-shadow: none !important; }
+.ew-explore-page .ew-map-frame::after { box-shadow: none; }
+.ew-explore-page:not(.ew-page-hidden) .ew-map-first > .ew-map-side-window {
+  background: #1b2129; border-color: #414b56; padding: 10px; gap: 10px;
+  box-shadow: 0 8px 24px #0004;
+}
+.ew-explore-page:not(.ew-page-hidden) .ew-map-first .ew-side-panel {
+  background: #202731; border-color: #414b56; border-radius: 10px;
+}
+.ew-explore-page .ew-map-first .ew-locations-heading h2,
+.ew-explore-page .ew-map-first .ew-detail-panel h2 {
+  font-family: inherit; font-size: 19px; font-weight: 700; letter-spacing: -.02em; color: #f1f3f6;
+}
+.ew-explore-page .ew-map-first .ew-search-label { color: #d6dce3; font-size: 12px; font-weight: 600; }
+.ew-explore-page #ew-area-search {
+  background: #141a21; color: #f1f3f6; border: 1px solid #59636e;
+  border-radius: 8px; min-height: 44px; box-sizing: border-box;
+}
+.ew-explore-page #ew-area-search::placeholder { color: #a6b0bc; }
+.ew-explore-page #ew-area-search:focus-visible { outline: 2px solid #ffb36c; outline-offset: 2px; }
+.ew-explore-page .ew-area-list { gap: 6px; }
+.ew-explore-page .ew-area-row:not(:disabled) {
+  background: #29313b; border: 1px solid #424e5a; color: #eef1f4;
+  border-radius: 8px; min-height: 44px; box-shadow: none;
+}
+.ew-explore-page .ew-area-row:not(:disabled):hover,
+.ew-explore-page .ew-area-row.is-selected {
+  background: #3b302a; border-color: #d88b5c; background-image: none;
+  box-shadow: none; transform: none;
+}
+.ew-explore-page .ew-map-first .ew-detail-panel { border-top-color: #46515d; }
+.ew-explore-page .ew-map-first .ew-detail-panel p { color: #c5cdd6; }
+.ew-explore-page .ew-search-footnote { color: #aeb9c5; }
+.ew-explore-page .ew-map-legend-panel,
+.ew-explore-page .ew-map-first .ew-map-controls {
+  background: #1b222bee !important; border-color: #59636e !important;
+  box-shadow: 0 6px 18px #0006 !important;
+}
+.ew-explore-page .ew-map-legend-panel { width: min(250px, calc(100% - 26px)); padding: 9px 12px; }
+.ew-explore-page .ew-map-legend-panel summary { color: #f1e7dd; font-size: 12px; }
+.ew-explore-page .ew-map-legend-panel details + details { border-top-color: #46515d; }
+@media (max-width: 800px) {
+  .ew-explore-page .ew-quick-guide { padding: 0 8px 8px; }
+  .ew-explore-page .ew-map-legend-panel { width: min(210px, calc(100% - 26px)); }
+}
