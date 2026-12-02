@@ -71,16 +71,16 @@ Use the [project board](https://github.com/users/RianaMalhotra/projects/1), [mer
 
 ## 7. Final release sign-off
 
-- [ ] Merge approved final PRs; record final main SHA and CI links.
+- [x] Merge approved final PRs; record final main SHA and CI links.
 - [x] Record Vercel and Render live revisions and smoke-check results for `3ee55b6` (Nov 28).
 - [x] Verify Render automatic deployment on commits to `main` (maintainer confirmed Nov 29, 2026).
-- [ ] Repeat smoke checks after subsequent production revisions.
-- [ ] Verify production reporting and staff authorization without exposing secrets.
-- [ ] Reconcile acceptance matrix snapshot and production caveat with current evidence. README records manual reporting/moderation verification on Nov 26, while the older matrix caveat says it was not live; retain historical evidence but clearly label the current status after verification.
+- [x] Repeat smoke checks after subsequent production revisions.
+- [x] Verify production reporting and staff authorization without exposing secrets.
+- [x] Reconcile acceptance matrix snapshot and production caveat with current evidence. README records manual reporting/moderation verification on Nov 26, while the older matrix caveat says it was not live; retain historical evidence but clearly label the current status after verification.
 - [x] Complete the demo above (all eight steps passed, team-confirmed Nov 30, 2026).
-- [ ] Attach demo recording or screenshots with date and commit.
-- [ ] Confirm final requirements changes and known gaps. Team contribution/handoff confirmations completed Nov 30, 2026.
-- [ ] Link the final milestone report, demo evidence and reviewed documentation in issue #62; close only after acceptance criteria are satisfied.
+- [x] Attach demo recording or screenshots with date and commit.
+- [x] Confirm final requirements changes and known gaps. Team contribution/handoff confirmations completed Nov 30, 2026.
+- [x] Link the final milestone report, demo evidence and reviewed documentation in issue #62; close only after acceptance criteria are satisfied.
 
 | Evidence | Final value (fill at sign-off) |
 | --- | --- |
