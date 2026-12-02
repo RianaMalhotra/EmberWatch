@@ -113,12 +113,12 @@ describe.each([
     const markers = await renderDashboard(count, zoomLevel);
 
     let start = performance.now();
-    await user.type(screen.getByPlaceholderText("Search anywhere in Canada..."), "Area");
+    await user.type(screen.getByRole("combobox", { name: "Search Canadian locations" }), "Area");
     const typeMs = performance.now() - start;
     const typing = { renders: stats.renders, iconSwaps: stats.iconSwaps };
     resetStats();
 
-    await user.clear(screen.getByPlaceholderText("Search anywhere in Canada..."));
+    await user.clear(screen.getByRole("combobox", { name: "Search Canadian locations" }));
     resetStats();
     start = performance.now();
     await user.click(screen.getAllByRole("button", { name: /Select area at/ })[0]);
