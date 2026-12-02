@@ -482,6 +482,7 @@ function AppContent() {
     navigateTo("explore");
     setSelectedArea(area);
     setDetailsExpanded(false);
+    setSearchExpanded(false);
     setSelectedDetection(null);
     setSearchedPlace(null);
     setShowFullDetails(false);
@@ -498,7 +499,6 @@ function AppContent() {
     <div className={`ew-app ew-view-${view}`}>
       <header className="ew-header">
         <div className="ew-header-left">
-        {page === "explore" && view !== "dashboard" && <button className="ew-nav-back" type="button" onClick={() => { if(view === "risk") {setView("information");setShowFullDetails(false);} else {setView("dashboard");setSelectedArea(null);setSelectedDetection(null);} }}>← Back</button>}
         <button type="button" className="ew-brand ew-brand-button" aria-label="Go to EmberWatch home" onClick={() => {navigateTo("home");setView("dashboard");}}>
         <span className="ew-brand-icon" aria-hidden="true">🔥</span>
         <span>EMBER<span className="ew-brand-accent">WATCH</span>
@@ -520,7 +520,7 @@ function AppContent() {
             <div className="ew-mobile-primary-nav" aria-label="Main pages">{[["home","Overview"],["explore","Explore"],["learn","Learn"],["forecast","Forecast"]].map(([target,label]) => <button key={target} type="button" aria-current={page === target ? "page" : undefined} onClick={() => navigateTo(target)}>{label}</button>)}</div>
             <button type="button" onClick={() => navigateTo("lab")}>Investigation lab · Compare and replay</button>
             <button type="button" onClick={() => navigateTo("analytics")}>Advanced analytics · Operations & Research</button>
-            <button type="button" onClick={() => { navigateTo("learn"); }}>How risk works</button>
+            <button type="button" onClick={() => { navigateTo("learn"); }}>How Risk Works</button>
             <button type="button" onClick={() => { setPage("explore"); setReporting(true); setMenuOpen(false); }}>Report a Fire {REPORTS_ENABLED ? "" : "(preview)"}</button>
             <button type="button" onClick={() => { navigateTo("explore"); setModerating(true); }}>Staff moderation · Sign in</button>
             <p>EmberWatch is an educational risk explorer, not an emergency alert service.</p>
@@ -530,13 +530,13 @@ function AppContent() {
       <main className="ew-main" id="ew-main-content" tabIndex={-1}>
       {page === "home" && <section className={`ew-home ew-home-inferno ${homeMotion ? "ew-home-motion-on" : "ew-home-motion-off"}`} aria-label="EmberWatch home">
         <div className="ew-home-spark-field" aria-hidden="true">{Array.from({length:28},(_,i)=><i key={i} style={{"--spark-x":`${(i*37+13)%100}%`,"--spark-delay":`${-(i*0.73)%11}s`,"--spark-duration":`${4+(i%6)*.9}s`,"--spark-drift":`${(i%2?1:-1)*(20+i%5*18)}px`,"--spark-size":`${2+(i%4)}px`}} />)}</div>
-        <div className="ew-home-hero"><button className="ew-home-motion-toggle" type="button" aria-pressed={homeMotion} onClick={() => setHomeMotion(v => !v)}>{homeMotion ? "✦ Reduce animations" : "✦ Enable animations"}</button>
+        <div className="ew-home-hero">
           <div className="ew-home-status"><span className="ew-home-status-dot" /> WILDFIRE INTELLIGENCE PLATFORM <span className="ew-home-status-divider">/</span> CANADA</div>
           <span className="ew-home-edition">SATELLITE OBSERVATIONS <span>✦</span> ENVIRONMENTAL INSIGHTS <span>✦</span> ML RESEARCH</span>
           <h1>WATCH THE <em>WILDFIRE.</em><br /><span>READ THE SIGNALS.</span></h1>
           <p>From satellite hotspots to environmental risk and experimental machine learning—explore the data behind Canada's changing wildfire landscape.</p>
-          <form className="ew-home-place-search" role="search" onSubmit={(event) => { event.preventDefault(); if (placeMatches.length) choosePlace(placeMatches[0]); else { const match = riskAreas.find((area) => (area.name ?? "").toLowerCase().includes(search.trim().toLowerCase())); if (match && search.trim()) selectArea(match); else navigateTo("explore"); } }}><label htmlFor="ew-home-location">Check a location</label><div className="ew-home-place-row"><input id="ew-home-location" type="search" value={search} onChange={(event) => {setSearch(event.target.value);setSearchedPlace(null);}} placeholder="Search a Canadian city or monitored area" autoComplete="off" /><button type="submit">Find on map →</button></div>{search.trim().length >= 2 && <div className="ew-home-place-results" aria-label="Location suggestions" aria-live="polite">{!placeLoading && !placeError && !placeMatches.length && !riskAreas.some(area => (area.name ?? "").toLowerCase().includes(search.trim().toLowerCase())) && <span>No matching locations. Try another Canadian city or province.</span>}{placeLoading && <span>Searching locations…</span>}{placeError && <span>{placeError} <button type="button" onClick={() => setPlaceRetry(n => n + 1)}>Retry search</button></span>}{placeMatches.map((place) => <button type="button" key={place.id} onClick={() => choosePlace(place)}>{place.name}{place.admin1 ? `, ${place.admin1}` : ""}</button>)}{riskAreas.filter((area) => (area.name ?? "").toLowerCase().includes(search.trim().toLowerCase())).slice(0, 4).map((area) => <button type="button" key={`area-${area.id}`} onClick={() => selectArea(area)}>{area.name} · monitored area</button>)}</div>}</form>
-          <p className="ew-selection-disclaimer">New here? Search a Canadian location, inspect risk and satellite observations, or ask Ash for a guided tour. Risk scores are available only for monitored areas.</p><div className="ew-home-actions"><button type="button" className="ew-secondary-action" onClick={() => window.dispatchEvent(new Event("emberwatch:guide"))}>How to use EmberWatch · Ask Ash</button><button type="button" onClick={() => navigateTo("explore")}>Explore wildfire map <span aria-hidden="true">↗</span></button><button type="button" className="ew-secondary-action" onClick={() => navigateTo("forecast")}>Explore ML outlook <span aria-hidden="true">→</span></button></div>
+          <form className="ew-home-place-search" role="search" onSubmit={(event) => { event.preventDefault(); if (placeMatches.length) choosePlace(placeMatches[0]); else { const match = riskAreas.find((area) => (area.name ?? "").toLowerCase().includes(search.trim().toLowerCase())); if (match && search.trim()) selectArea(match); else navigateTo("explore"); } }}><label htmlFor="ew-home-location">Check a location</label><div className="ew-home-place-row"><input id="ew-home-location" type="search" value={search} onChange={(event) => {setSearch(event.target.value);setSearchedPlace(null);}} placeholder="Search a Canadian city or monitored area" autoComplete="off" /><button type="submit">Find on Map →</button></div>{search.trim().length >= 2 && <div className="ew-home-place-results" aria-label="Location suggestions" aria-live="polite">{!placeLoading && !placeError && !placeMatches.length && !riskAreas.some(area => (area.name ?? "").toLowerCase().includes(search.trim().toLowerCase())) && <span>No matching locations. Try another Canadian city or province.</span>}{placeLoading && <span>Searching locations…</span>}{placeError && <span>{placeError} <button type="button" onClick={() => setPlaceRetry(n => n + 1)}>Retry search</button></span>}{placeMatches.map((place) => <button type="button" key={place.id} onClick={() => choosePlace(place)}>{place.name}{place.admin1 ? `, ${place.admin1}` : ""}</button>)}{riskAreas.filter((area) => (area.name ?? "").toLowerCase().includes(search.trim().toLowerCase())).slice(0, 4).map((area) => <button type="button" key={`area-${area.id}`} onClick={() => selectArea(area)}>{area.name} · monitored area</button>)}</div>}</form>
+          <p className="ew-selection-disclaimer">New here? Search a Canadian location, inspect risk and satellite observations, or ask Ash for a guided tour. Risk scores are available only for monitored areas.</p><div className="ew-home-actions"><button type="button" className="ew-secondary-action" onClick={() => window.dispatchEvent(new Event("emberwatch:guide"))}>How to Use EmberWatch · Ask Ash</button></div>
           <div className="ew-home-trust"><span><b>01</b> SATELLITE DETECTIONS</span><span><b>02</b> RISK ASSESSMENTS</span><span><b>03</b> EXPERIMENTAL ML</span></div>
           <p className="ew-home-caution">Research and educational prototype · Not an emergency alert or evacuation service</p>
         </div>
@@ -554,9 +554,9 @@ function AppContent() {
           </div>
           <div className="ew-home-preview-heading"><div><p className="ew-overline">YOUR COMMAND CENTER</p><h2>Find the signal.</h2></div><span className="ew-home-preview-count">03 / TOOLS</span></div>
           <div className="ew-feature-tiles">
-            <button type="button" onClick={() => navigateTo("explore")}><strong><span className="ew-home-tile-icon">⌖</span> Explore the map</strong><span>Navigate monitored regions and satellite hotspot observations.</span><span aria-hidden="true">↗</span></button>
-            <button type="button" onClick={() => navigateTo("forecast")}><strong><span className="ew-home-tile-icon">✦</span> ML weather outlook</strong><span>Explore historical fire-day weather similarity across four days.</span><span aria-hidden="true">↗</span></button>
-            <button type="button" onClick={() => navigateTo("learn")}><strong><span className="ew-home-tile-icon">◈</span> Understand risk</strong><span>Discover how risk scores, confidence and data freshness work.</span><span aria-hidden="true">↗</span></button>
+            <button type="button" onClick={() => navigateTo("explore")}><strong><span className="ew-home-tile-icon">⌖</span> Explore the Map</strong><span>Navigate monitored regions and satellite hotspot observations.</span><span aria-hidden="true">↗</span></button>
+            <button type="button" onClick={() => navigateTo("forecast")}><strong><span className="ew-home-tile-icon">✦</span> ML Weather Outlook</strong><span>Explore historical fire-day weather similarity across four days.</span><span aria-hidden="true">↗</span></button>
+            <button type="button" onClick={() => navigateTo("learn")}><strong><span className="ew-home-tile-icon">◈</span> Understand Risk</strong><span>Discover how risk scores, confidence and data freshness work.</span><span aria-hidden="true">↗</span></button>
           </div>
         </div>
       </section>}
@@ -613,9 +613,21 @@ function AppContent() {
         <span className="ew-report-disclaimer">For emergencies, call local emergency services.</span>
       </div>
       {reporting && <div className="ew-report-panel"><ReportFire onClose={() => setReporting(false)} onSubmitted={() => setReportAttempt((n) => n + 1)} /></div>}
-      {(REPORTS_ENABLED || moderating) && <div className="ew-report-tools">{moderating && <button type="button" onClick={() => setModerating(false)}>Close staff moderation</button>} {REPORTS_ENABLED && <button type="button" onClick={() => setReportAttempt((n) => n + 1)}>Refresh public reports</button>}{reportError && <span className="ew-report-error" aria-label="Public reports error">{reportError}</span>}</div>}
+      {REPORTS_ENABLED && (
+        <div className="ew-report-tools">
+          <button type="button" onClick={() => setReportAttempt((n) => n + 1)}>
+            Refresh public reports
+          </button>
+          {reportError && (
+            <span className="ew-report-error" aria-label="Public reports error">
+              {reportError}
+            </span>
+          )}
+        </div>
+      )}
       {moderating && (
         <StaffModeration
+          onClose={() => setModerating(false)}
           onUpdated={() => setReportAttempt((n) => n + 1)}
           onViewHistory={(report) => {
             const latitude = Number(report.latitude);
@@ -698,7 +710,16 @@ function AppContent() {
       {/* #49: a rendering error in the map or details panel is contained here, so the
           status messages, search and Report a fire stay usable. */}
       <ErrorBoundary label="map and details" resetKeys={[riskAreas, detectionResult]}>
-      <details className="ew-quick-guide-disclosure" open={!window.matchMedia?.("(max-width: 800px)").matches}><summary>Quick map guide · 3 steps</summary><section className="ew-quick-guide" aria-label="Quick map guide"><div><strong>1. Find a location</strong><span>Search a Canadian city or browse monitored areas.</span><button type="button" onClick={() => { setSearchExpanded(true); requestAnimationFrame(() => document.getElementById("ew-area-search")?.focus()); }}>Find a place</button></div><div><strong>2. Read the map</strong><span>Colored circles show modeled risk; flame icons show satellite heat observations, not confirmed fires.</span><button type="button" onClick={() => { setMapControlsOpen(true); setLegendOpen(true); requestAnimationFrame(() => document.querySelector(".ew-legend-disclosure summary")?.focus()); }}>Show map legend</button></div><div><strong>3. Understand the score</strong><span>Risk is a model score out of 100, not the probability of a wildfire.</span><button type="button" onClick={() => navigateTo("learn")}>Understand risk</button></div></section></details><div className="ew-workspace ew-map-first">
+      <details className="ew-quick-guide-disclosure" open={!window.matchMedia?.("(max-width: 800px)").matches}><summary>Quick Map Guide · 4 steps</summary><section className="ew-quick-guide" aria-label="Quick map guide"><div><strong>1. Find a location</strong><span>Search a Canadian city or browse monitored areas.</span><button type="button" onClick={() => { setSearchExpanded(true); requestAnimationFrame(() => document.getElementById("ew-area-search")?.focus()); }}>Find a place</button></div><div><strong>2. Read the map</strong><span>Colored circles show modeled risk; flame icons show satellite heat observations, not confirmed fires.</span><button type="button" onClick={() => { setLegendOpen(true); requestAnimationFrame(() => document.querySelector(".ew-legend-disclosure summary")?.focus()); }}>Show map legend</button></div><div>
+  <strong>3. Filter the map</strong>
+  <span>Use the filters to narrow results by region, date, and risk level.</span>
+  <button type="button" onClick={() => { setMapControlsOpen(true); requestAnimationFrame(() => document.querySelector(".ew-legend-disclosure summary")?.focus()); }}>Show Filters</button>
+</div>
+<div>
+  <strong>4. Understand the score</strong>
+  <span>Risk is a model score out of 100, not the probability of a wildfire.</span>
+  <button type="button" onClick={() => navigateTo("learn")}>Understand risk</button>
+</div></section></details><div className="ew-workspace ew-map-first">
         <div className="ew-ember-field" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /><i /></div>
         <div className="ew-map-column"><div className="ew-map-title"><span className="ew-map-title-dot" /> MAP <span className="ew-map-title-caption">Explore locations and satellite observations</span></div><div className="ew-map-frame">
           <MapContainer
@@ -796,22 +817,57 @@ function AppContent() {
           )}
           </>}
         </MapContainer></div>
-        {!historicalMap && <div className={`ew-map-controls ${mapControlsOpen ? "ew-map-controls-open" : "ew-map-controls-collapsed"}`}><button type="button" className="ew-map-controls-toggle" aria-label={mapControlsOpen ? "Close map layers and legend" : "Open map layers and legend"} title={mapControlsOpen ? "Close map controls" : "Map layers and legend"} aria-expanded={mapControlsOpen} aria-controls={mapControlsOpen ? "ew-map-controls-content" : undefined}  onClick={() => setMapControlsOpen((open) => !open)}><span aria-hidden="true" className="ew-map-controls-icon">☷</span>{mapControlsOpen && <span className="ew-map-controls-label">Map layers & legend</span>}<span aria-hidden="true" className="ew-map-controls-indicator">{mapControlsOpen ? "×" : ""}</span></button>{mapControlsOpen && <div id="ew-map-controls-content" className="ew-map-controls-content"><div className="ew-basemap-picker"><span className="ew-basemap-label">Map appearance</span><div className="ew-layer-switcher" role="group" aria-label="Map appearance">{[["standard", "Standard"], ["hybrid", "Satellite"]].map(([value, label]) => <button type="button" key={value} aria-pressed={basemap === value} onClick={() => setBasemap(value)}>{label}</button>)}</div></div><div className="ew-layer-switcher" role="group" aria-label="Map layers">{[["both", "Both"], ["risk", "Risk"], ["detections", "Detections"]].map(([value, label]) => <button type="button" key={value} aria-pressed={mapLayer === value} onClick={() => setMapLayer(value)}>{label}</button>)}</div>{mapLayer !== "risk" && <div className="ew-basemap-picker"><span className="ew-basemap-label">Fire detections</span><div className="ew-layer-switcher" role="group" aria-label="Fire detections by age">{DETECTION_AGE_OPTIONS.map(([value, label]) => <button type="button" key={value} aria-pressed={detectionAge === value} onClick={() => setDetectionAge(value)}>{label}</button>)}</div>{detectionResult && detectionAge === "recent" && shownDetections.length === 0 && <span className="ew-basemap-label" role="status">No satellite detections in the last {RECENT_HOURS} hours.</span>}</div>}{mapLayer !== "risk" && <label className="ew-zone-toggle"><input type="checkbox" checked={showHeatmap} onChange={(event) => setShowHeatmap(event.target.checked)} /> Show detection heatmap</label>}<label className="ew-zone-toggle">
+        {!historicalMap && <div className={`ew-map-controls ${mapControlsOpen ? "ew-map-controls-open" : "ew-map-controls-collapsed"}`}><button type="button" className="ew-map-controls-toggle" aria-label={mapControlsOpen ? "Close map layers and legend" : "Open map layers and legend"} title={mapControlsOpen ? "Close map controls" : "Map layers and legend"} aria-expanded={mapControlsOpen} aria-controls={mapControlsOpen ? "ew-map-controls-content" : undefined}  onClick={() => setMapControlsOpen((open) => !open)}><span aria-hidden="true" className="ew-map-controls-icon">☷</span>{mapControlsOpen && <span className="ew-map-controls-label">Map Layers</span>}<span aria-hidden="true" className="ew-map-controls-indicator">{mapControlsOpen ? "×" : ""}</span></button>{mapControlsOpen && <div id="ew-map-controls-content" className="ew-map-controls-content"><div className="ew-basemap-picker"><span className="ew-basemap-label">Map appearance</span><div className="ew-layer-switcher" role="group" aria-label="Map appearance">{[["standard", "Standard"], ["hybrid", "Satellite"]].map(([value, label]) => <button type="button" key={value} aria-pressed={basemap === value} onClick={() => setBasemap(value)}>{label}</button>)}</div></div><div className="ew-layer-switcher" role="group" aria-label="Map layers">{[["both", "Both"], ["risk", "Risk"], ["detections", "Detections"]].map(([value, label]) => <button type="button" key={value} aria-pressed={mapLayer === value} onClick={() => setMapLayer(value)}>{label}</button>)}</div>{mapLayer !== "risk" && <div className="ew-basemap-picker"><span className="ew-basemap-label">Fire Detections</span><div className="ew-layer-switcher" role="group" aria-label="Fire detections by age">{DETECTION_AGE_OPTIONS.map(([value, label]) => <button type="button" key={value} aria-pressed={detectionAge === value} onClick={() => setDetectionAge(value)}>{label}</button>)}</div>{detectionResult && detectionAge === "recent" && shownDetections.length === 0 && <span className="ew-basemap-label" role="status">No satellite detections in the last {RECENT_HOURS} hours.</span>}</div>}{mapLayer !== "risk" && <label className="ew-zone-toggle"><input type="checkbox" checked={showHeatmap} onChange={(event) => setShowHeatmap(event.target.checked)} /> Show Detection Heatmap</label>}<label className="ew-zone-toggle">
           <input
             type="checkbox" 
             checked={showZones}
             onChange={(event) => setShowZones(event.target.checked)}
           />{" "}
-          Show 50 km risk zones
+          Show 50 km Risk Zones
         </label>
-        <details className="ew-legend-disclosure" open={legendOpen}><summary onClick={(event) => { event.preventDefault(); setLegendOpen((open) => !open); }}>Map legend</summary><RiskLegend />{mapLayer !== "risk" && showHeatmap && <div className="ew-heat-legend"><strong>Satellite detection density</strong><div aria-hidden="true" className="ew-heat-scale" /><div className="ew-heat-labels"><span>Low</span><span>High</span></div><small>Relative density of displayed observations, not fire severity or predicted spread.</small></div>}</details>
-        <details className="ew-map-help"><summary>Map information</summary><p aria-label="Risk zone legend">Shaded risk zones represent the 50 km modeled footprint, not predicted fire spread.</p><p aria-label="Detection marker legend">Flame icons mark satellite detections: bright flame = meets confidence threshold; faded flame = low confidence. Detection confidence reflects the observation, not the environmental wildfire risk score.</p><p>Dashed outlines indicate incomplete inputs. Satellite hotspots are not confirmed wildfires.</p></details>
-        </div>}</div>}</div>
+        </div>}</div>}
+        {!historicalMap && (
+          <aside className="ew-map-legend-panel" aria-label="Map legend panel">
+            <details className="ew-legend-disclosure" open={legendOpen}>
+              <summary onClick={(event) => {
+                event.preventDefault();
+                setLegendOpen((open) => !open);
+              }}>Map legend</summary>
+              <RiskLegend />
+              {mapLayer !== "risk" && showHeatmap && (
+                <div className="ew-heat-legend">
+                  <strong>Satellite detection density</strong>
+                  <div aria-hidden="true" className="ew-heat-scale" />
+                  <div className="ew-heat-labels"><span>Low</span><span>High</span></div>
+                  <small>Relative density of displayed observations, not fire severity or predicted spread.</small>
+                </div>
+              )}
+            </details>
+            <details className="ew-map-help">
+              <summary>Map Information</summary>
+              <p aria-label="Risk zone legend">Shaded risk zones represent the 50 km modeled footprint, not predicted fire spread.</p>
+              <p aria-label="Detection marker legend">Flame icons mark satellite detections: bright flame = meets confidence threshold; faded flame = low confidence. Detection confidence reflects the observation, not the environmental wildfire risk score.</p>
+              <p>Dashed outlines indicate incomplete inputs. Satellite hotspots are not confirmed wildfires.</p>
+            </details>
+          </aside>
+        )}
+        </div>
         {historicalMap && <aside className="ew-map-side-window" aria-label="Historical map legend"><div className="ew-side-panel"><div className="ew-panel-top"><div className="ew-locations-heading"><h2 style={{ color: "#ffcea5" }}>Historical map</h2></div><p>{historicalMap.records.length} records</p><p>{historicalMap.query.start.slice(0, 10)} to {new Date(Date.parse(historicalMap.query.end) - 86400000).toISOString().slice(0, 10)} (UTC)</p><details open><summary>Map legend</summary><p><span aria-hidden="true" style={{color:"#38bdf8"}}>●</span> Satellite detections</p><p><span aria-hidden="true" style={{color:"#c084fc"}}>●</span> Community reports</p><p>Past observations, not current fire risk.</p>{historicalMap.truncated && <p>Results limited. Narrow your search to see more.</p>}</details><div className="ew-analytics-actions"><button type="button" onClick={() => setHistoricalMap(null)}>Return to current map</button></div></div></div></aside>}
         <div style={historicalMap ? { display: "none" } : undefined} className="ew-map-side-window" aria-label="Location search and details">
         <aside className={`ew-side-panel ${selectedArea || selectedDetection || searchedPlace ? "ew-has-selection" : ""} ${detailsExpanded ? "ew-sheet-expanded" : ""}`}>
-          <div className="ew-panel-top">{(selectedArea || selectedDetection || searchedPlace) && <button type="button" className="ew-clear-selection" onClick={() => { setSelectedArea(null); setSelectedDetection(null); setSearchedPlace(null); setSearch(""); setPlaceMatches([]); setSuggestionIndex(-1); setShowFullDetails(false); setView("dashboard"); }}>Clear current selection</button>}<button type="button" className="ew-search-collapse" aria-expanded={searchExpanded} onClick={() => setSearchExpanded((v) => !v)}>{searchExpanded ? "− Hide search" : "⌕ Search places"}</button><div className={searchExpanded ? "ew-search-body" : "ew-search-body ew-search-body-hidden"}>
-          <div className="ew-locations-heading"><h2>Find a place</h2><span className="ew-section-meta">Canada</span></div>
+        <div className="ew-panel-top">
+          {(selectedArea || selectedDetection || searchedPlace) && (
+            <button
+              type="button"
+              className="ew-search-collapse"
+              aria-expanded={searchExpanded}
+              onClick={() => setSearchExpanded((v) => !v)}
+            >
+              {searchExpanded ? "− Hide search" : "⌕ Search places"}
+            </button>
+          )}
+          <div className={searchExpanded ? "ew-search-body" : "ew-search-body ew-search-body-hidden"}>
+          <div className="ew-locations-heading"><h2>Find a Place</h2></div>
           <label className="ew-search-label" htmlFor="ew-area-search">Search across Canada</label><p className="ew-search-hint">Select a suggestion or monitored area to see its available evidence. Unmonitored places do not have a modeled risk score.</p>
           <input id="ew-area-search" type="search" role="combobox" aria-label="Search Canadian locations" aria-autocomplete="list" aria-expanded={placeMatches.length > 0} aria-controls={placeMatches.length ? "ew-place-suggestions" : undefined} aria-activedescendant={placeMatches[suggestionIndex] ? `ew-place-${placeMatches[suggestionIndex].id}` : undefined} placeholder="Search anywhere in Canada..." value={search} onChange={(event) => { setSearch(event.target.value); setSuggestionIndex(-1); setShowAreaList(true); setSearchedPlace(null); if (view !== "dashboard") setView("dashboard"); }} onKeyDown={(event) => { if (event.key === "Escape") { setPlaceMatches([]); setSuggestionIndex(-1); } else if (["ArrowDown", "ArrowUp"].includes(event.key) && placeMatches.length) { event.preventDefault(); setSuggestionIndex(i => event.key === "ArrowDown" ? (i + 1) % placeMatches.length : (i <= 0 ? placeMatches.length - 1 : i - 1)); } else if (event.key === "Enter") { event.preventDefault(); if (placeMatches.length > 0) choosePlace(placeMatches[suggestionIndex] ?? placeMatches[0]); else if (filteredAreas.length > 0) selectArea(filteredAreas[0]); setSuggestionIndex(-1); } }} />
           {placeLoading && <p className="ew-search-count" role="status">Finding places...</p>}
@@ -850,7 +906,7 @@ function AppContent() {
             </>
           ) : (
             <>
-              <div className="ew-detail-heading"><div><span className="ew-overline">AREA ASSESSMENT</span><h2>{selectedArea.name ?? `Area ${selectedArea.id}`}</h2></div><button type="button" className="ew-back-button" onClick={() => { setSelectedArea(null); setShowFullDetails(false); setView("dashboard"); }}>← Back</button></div>
+              <div className="ew-detail-heading"><div><span className="ew-overline">AREA ASSESSMENT</span><h2>{selectedArea.name ?? `Area ${selectedArea.id}`}</h2></div><button type="button" className="ew-back-button" onClick={() => {   setSelectedArea(null); setShowFullDetails(false); setSearchExpanded(true); setView("dashboard"); }}>Clear selection</button></div>
 
               <div className="ew-selection-actions"><button type="button" onClick={() => navigateTo("forecast")}>Explore available forecasts →</button><button type="button" onClick={() => navigateTo("lab")}>Compare areas →</button></div>
               <p className="ew-selection-disclaimer">Risk estimates are experimental. Satellite hotspots are observations, not confirmed fires or official emergency alerts.</p>
@@ -916,7 +972,7 @@ function AppContent() {
               </ul>
               <p>Model: {selectedArea.model_version ?? "Unavailable"}. Factor scores and weights are provisional; this is not a validated real-time fire forecast.</p>
 
-              </div>}<button type="button" className="ew-clear-selection" onClick={() => { setSelectedArea(null); setShowFullDetails(false); setView("dashboard"); }}>Clear selection</button>
+              </div>}
             </>
           )}
         </div></aside></div>
@@ -949,7 +1005,15 @@ function AppContent() {
         </section>
 
       </div></main>
-      <AshDetective areas={riskAreas} detections={detectionResult?.detections ?? []} selectedArea={selectedArea} searchedPlace={searchedPlace} currentPage={page} />
+      <AshDetective
+        areas={riskAreas}
+        detections={detectionResult?.detections ?? []}
+        selectedArea={selectedArea}
+        searchedPlace={searchedPlace}
+        currentPage={page}
+        homeMotion={homeMotion}
+        setHomeMotion={setHomeMotion}
+      />
     </div>
   );
 }

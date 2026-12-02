@@ -8,7 +8,7 @@ export default function HotspotDiscoveryPanel({ clusters, onViewGroup }) {
       {clusters.length === 0 ? <p>No dense hotspot groups in the currently loaded detections.</p> : (
         <ul>{clusters.slice(0, 8).map((cluster) => (
           <li key={cluster.id}>
-            <button type="button" onClick={() => onViewGroup(cluster)}>
+            <button type="button" className="ew-hotspot-group-button" onClick={() => onViewGroup(cluster)}>
               View group ({cluster.count} detections) at {cluster.latitude.toFixed(2)}, {cluster.longitude.toFixed(2)}
             </button>
             {cluster.latestTimestamp && <span> · latest observation {formatDetectionTime(cluster.latestTimestamp)}</span>}

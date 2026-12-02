@@ -70,3 +70,343 @@ h2 {
     height: 75vh;
   }
 }
+
+/* EmberWatch global scrollbar styling */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #986344 #1c1d1e;
+}
+
+/* Chrome, Edge, and Safari */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #1c1d1e;
+  border-radius: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #76513b;
+  border: 2px solid #1c1d1e;
+  border-radius: 10px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #d18455;
+}
+
+*::-webkit-scrollbar-corner {
+  background: #1c1d1e;
+}
+
+/* Staff moderation panel */
+.ew-staff-moderation {
+  margin: 0 0 18px;
+  padding: 20px;
+  color: #f5e3d6;
+  background: rgba(25, 29, 35, .96);
+  border: 1px solid #824f3b;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .2);
+}
+
+.ew-staff-header {
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #47352e;
+}
+
+.ew-staff-header h2 {
+  margin: 0 0 6px;
+  color: #ffc18f;
+  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: 27px;
+}
+
+.ew-staff-header p {
+  margin: 0;
+  color: #cbb6a8;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Login form */
+.ew-staff-login {
+  display: grid;
+  gap: 13px;
+  max-width: 460px;
+}
+
+.ew-staff-login label,
+.ew-staff-report label {
+  display: grid;
+  gap: 6px;
+  color: #f5d8c5;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ew-staff-login input,
+.ew-staff-report select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  color: #ffe8d4;
+  background: #141820;
+  border: 1px solid #70503f;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.ew-staff-login input:focus,
+.ew-staff-report select:focus {
+  outline: 2px solid #ffad77;
+  outline-offset: 2px;
+  border-color: #c77850;
+}
+
+.ew-staff-login button {
+  justify-self: start;
+  min-width: 110px;
+}
+
+/* Signed-in account */
+.ew-staff-session {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: #d8c2b4;
+  font-size: 13px;
+}
+
+.ew-staff-session strong {
+  color: #ffc18f;
+}
+
+/* Individual reports */
+.ew-staff-report {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 15px;
+  background: #1c2027;
+  border: 1px solid #49382f;
+  border-radius: 11px;
+}
+
+.ew-staff-report > strong {
+  color: #ffc18f;
+  font-size: 15px;
+}
+
+.ew-staff-report > p {
+  margin: 0;
+  color: #cbb6a8;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ew-staff-report ul {
+  margin: 0;
+  padding: 12px 12px 12px 30px;
+  color: #d8c2b4;
+  background: #141820;
+  border-radius: 8px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.ew-staff-moderation [role="status"] {
+  color: #ffc18f;
+}
+
+@media (max-width: 600px) {
+  .ew-staff-moderation {
+    padding: 14px;
+  }
+
+  .ew-staff-report {
+    padding: 12px;
+  }
+
+  .ew-staff-session {
+    align-items: flex-start;
+  }
+}
+
+.ew-staff-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.ew-staff-close,
+.ew-staff-login button {
+  flex-shrink: 0;
+  padding: 7px 12px !important;
+  color: #f5c3a8 !important;
+  background: #302521 !important;
+  border: 1px solid #79503d !important;
+  font-size: 12px;
+}
+
+@media (max-width: 480px) {
+  .ew-staff-header {
+    flex-direction: column;
+  }
+
+  .ew-staff-close {
+    align-self: flex-end;
+  }
+}
+
+.ew-staff-login button:disabled {
+  border-radius: 10px !important;
+  padding: 7px 12px !important;
+  color: #f5c3a8 !important;
+  background: #302521 !important;
+  border: 1px solid #79503d !important;
+  opacity: 0.75;
+  cursor: wait;
+}
+
+/* Consistent staff moderation buttons */
+.ew-staff-moderation button:not(:disabled) {
+  padding: 7px 12px !important;
+  color: #f5c3a8 !important;
+  background: #302521 !important;
+  background-image: none !important;
+  border: 1px solid #79503d !important;
+  border-radius: 10px !important;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: none;
+  transform: none;
+}
+
+@media (hover: hover) {
+  .ew-staff-moderation button:not(:disabled):hover {
+    color: #fff0e4 !important;
+    background: #493126 !important;
+    background-image: none !important;
+    border-color: #c77850 !important;
+    box-shadow: 0 0 12px rgba(199, 120, 80, .18);
+    transform: translateY(-1px);
+  }
+}
+
+.ew-staff-moderation button:not(:disabled):active {
+  background: #241b18 !important;
+  background-image: none !important;
+  transform: translateY(0) !important;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, .3);
+}
+
+.ew-staff-moderation button:disabled {
+  border-radius: 10px !important;
+  padding: 7px 12px !important;
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+/* Keep disabled staff buttons visually consistent while loading */
+.ew-staff-moderation button:disabled {
+  padding: 7px 12px !important;
+  color: #f5c3a8 !important;
+  background: #302521 !important;
+  background-image: none !important;
+  border: 1px solid #79503d !important;
+  border-radius: 10px !important;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 1 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  cursor: wait;
+}
+
+.ew-staff-no-audit {
+  margin: 0;
+  padding: 12px;
+  color: #cbb6a8;
+  background: #141820;
+  border: 1px solid #49382f;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+/* Align status dropdown and Save status button */
+.ew-staff-status-actions {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+}
+
+.ew-staff-status-actions label {
+  flex: 1;
+  min-width: 0;
+}
+
+.ew-staff-status-actions select {
+  height: 40px;
+}
+
+.ew-staff-status-actions button {
+  height: 40px;
+  flex-shrink: 0;
+  align-self: end;
+}
+
+@media (max-width: 480px) {
+  .ew-staff-status-actions {
+    flex-wrap: wrap;
+  }
+}
+
+.ew-staff-history-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ew-staff-history-actions button:first-child {
+  flex: 1;
+}
+
+/* Report title and historical records button */
+.ew-staff-report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ew-staff-report-header > strong {
+  min-width: 0;
+  color: #ffc18f;
+  font-size: 15px;
+}
+
+.ew-staff-report-header button {
+  flex: 0 0 auto;
+  width: auto;
+}
+
+@media (max-width: 600px) {
+  .ew-staff-report-header {
+    flex-wrap: wrap;
+  }
+}
+
+.ew-home-edition {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
