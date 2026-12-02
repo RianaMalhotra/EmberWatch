@@ -2529,3 +2529,12 @@
   .ew-explore-page .ew-quick-guide { padding: 0 8px 8px; }
   .ew-explore-page .ew-map-legend-panel { width: min(210px, calc(100% - 26px)); }
 }
+
+/* Keep floating map legend text readable on the dark map overlay. */
+.ew-app .ew-map-legend-panel .legend,
+.ew-app .ew-map-legend-panel .legend-title,
+.ew-app .ew-map-legend-panel .legend-item,
+.ew-app .ew-map-legend-panel summary,
+.ew-app .ew-map-legend-panel .ew-map-help {
+  color: #fff;
+}
