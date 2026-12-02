@@ -187,8 +187,8 @@ export default function StaffModeration({ onUpdated, onViewHistory, onClose }) {
             }}
           >
             {audit[report.id] !== undefined
-              ? "Close Audit History"
-              : "View Audit History"}
+              ? "Close audit history"
+              : "View audit history"}
 
           </button>
         </div>
