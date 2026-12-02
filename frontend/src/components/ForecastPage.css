@@ -22,7 +22,16 @@
 .ew-fc-hero-content{max-width:750px}
 .ew-fc-kicker{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#ffd6a6}
 .ew-fc-version{background:rgba(255,137,69,.13);border:1px solid rgba(255,172,90,.45);color:#ffe0b3}
-.ew-fc-hero h1{font-size:clamp(2.6rem,5.2vw,5.25rem);font-weight:850;line-height:1.01;letter-spacing:-.055em;text-shadow:0 4px 35px rgba(0,0,0,.18)}
+.ew-fc-hero h1 {
+  padding:0;
+  margin-left:0;
+  text-align:left;
+  font-size:clamp(2.6rem,5.2vw,5.25rem);
+  font-weight:850;
+  line-height:1.01;
+  letter-spacing:-.055em;
+  text-shadow:0 4px 35px rgba(0,0,0,.18);
+}
 .ew-fc-hero h1 em{background:linear-gradient(90deg,#ff7a4d,#ffb657 65%,#ffe19a);background-clip:text;-webkit-background-clip:text;color:transparent}
 .ew-fc-hero p{font-size:1.06rem;color:#f1d4c7;max-width:570px}
 .ew-fc-hero-foot{gap:10px}

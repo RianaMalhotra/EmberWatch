@@ -56,7 +56,7 @@ function localAnswer(question, areas, detections, rememberedArea = null) {
   return "I can investigate monitored-area risk scores, fire icons, detection confidence, search, reports, and data freshness. Try asking about a monitored city, or open Explore map to select a place. I won't invent a current fire status or a risk score for an unmonitored location.";
 }
 
-export default function AshDetective({ areas = [], detections = [], selectedArea, searchedPlace, currentPage = "home" }) {
+export default function AshDetective({ areas = [], detections = [], selectedArea, searchedPlace, currentPage = "home", homeMotion, setHomeMotion }) {
   const contextualQuestions = currentPage === "analytics" ? ["How do I use this website?", "Who are the stakeholders?", "Tell me about this project"] : currentPage === "forecast" ? ["Explain the four-day weather outlook", "What does similarity mean?", "How does tomorrow compare?"] : currentPage === "lab" ? ["How does the what-if simulator work?", "Why is confidence different from risk?", "Are these records current?"] : selectedArea ? ["Explain the risk for " + selectedArea.name, "How current is this area data?", "What do the factor scores mean?"] : starterQuestions;
   const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState("");
@@ -140,13 +140,27 @@ export default function AshDetective({ areas = [], detections = [], selectedArea
   return (
     <div className="ash-shell">
       {open && <section className="ash-panel" aria-label="Ash Detective assistant" onKeyDown={(event) => { if (event.key === "Escape") { setOpen(false); launcherRef.current?.focus(); } }}>
-        <header className="ash-head"><div className="ash-avatar"><AshMascot size={38} /></div><div><strong>Ash Detective</strong><span>Wildfire case notes · educational</span></div><button type="button" className="ash-new-chat" onClick={clearChat} aria-label="Start new conversation" title="New conversation">New chat</button><button type="button" className="ash-close" aria-label="Close Ash Detective" onClick={() => { setOpen(false); launcherRef.current?.focus(); }}>×</button></header>
+        <header className="ash-head"><div className="ash-avatar"><AshMascot size={38} /></div><div><strong>Ash Detective</strong><span>Wildfire case notes · educational</span></div><button type="button" className="ash-new-chat" onClick={clearChat} aria-label="Start new conversation" title="New conversation">New Chat</button><button type="button" className="ash-close" aria-label="Close Ash Detective" onClick={() => { setOpen(false); launcherRef.current?.focus(); }}>×</button></header>
         <div className="ash-messages" role="log" aria-live="polite">{messages.map((m, i) => <div className={`ash-message ash-${m.role}`} key={i}>{m.text}</div>)}{busy && <div className="ash-message ash-assistant">Investigating…</div>}<div ref={endRef} /></div>
         {messages.length === 1 && <div className="ash-suggestions">{contextualQuestions.map((q) => <button type="button" key={q} onClick={() => ask(q)}>{q}</button>)}</div>}
         <form className="ash-compose" onSubmit={(e) => { e.preventDefault(); ask(draft); }}><input ref={inputRef} aria-label="Ask Ash Detective" placeholder="Ask me anything about the map…" value={draft} maxLength={500} onChange={(e) => setDraft(e.target.value)} /><button type="submit" disabled={!draft.trim() || busy} aria-label="Send message">➤</button></form>
         <p className="ash-caution">May be incomplete or outdated · Not emergency advice</p>
       </section>}
-      <button type="button" ref={launcherRef} className="ash-launcher" aria-label={open ? "Close Ash Detective" : "Chat with Ash Detective"} aria-expanded={open} onClick={() => setOpen((v) => !v)}><span aria-hidden="true"><AshMascot size={29} /></span><span>{open ? "Close case" : "Ask Ash"}</span></button>
+      <button type="button" ref={launcherRef} className="ash-launcher" aria-label={open ? "Close Ash Detective" : "Chat with Ash Detective"} aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+        <span aria-hidden="true"><AshMascot size={29} /></span>
+        <span>{open ? "Close Case" : "Ask Ash"}</span>
+      </button>
+
+      {currentPage === "home" && (
+        <button
+          className="ew-home-motion-toggle"
+          type="button"
+          aria-pressed={homeMotion}
+          onClick={() => setHomeMotion((v) => !v)}
+        >
+          {homeMotion ? "✦ Reduce animations" : "✦ Enable animations"}
+        </button>
+      )}
     </div>
   );
 }

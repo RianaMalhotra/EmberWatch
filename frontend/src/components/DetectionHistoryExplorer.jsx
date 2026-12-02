@@ -215,13 +215,6 @@ export default function DetectionHistoryExplorer({
       <p>Explore past satellite fire detections and confirmed community reports across Canada.</p>
       <p><strong>Available records:</strong> January 2023 onwards (last verified November 27, 2026).
         Satellite detections indicate possible fires, not confirmed fires.</p>
-      <details>
-        <summary>About this data</summary>
-        <p>NASA FIRMS archive: 2023–2025. Standard Processing: January–August 2026.
-          Near Real-Time: September 2026 onwards (last verified November 27).</p>
-        <p>Coverage varies by location and date. Recent observations may be revised.
-          Community reports have separate coverage. All dates use UTC.</p>
-      </details>
 
       <form
         onSubmit={event => {
@@ -292,15 +285,11 @@ export default function DetectionHistoryExplorer({
           </p>
         )}
 
-        {((start && start < "2023-01-01") ||
-          (end && end > "2026-11-27")) && (
-          <p role="status">Some dates are outside our verified archive. Results may be incomplete.</p>
-        )}
-
-        <div className="ew-analytics-actions">
+        <div className="ew-analytics-actions ew-history-actions">
           <button type="submit" disabled={invalid || state === "loading"}>
             {state === "loading" ? "Searching history…" : "Search history"}
           </button>
+          
 
           <button type="button" onClick={() => {
             setQuery(null);
@@ -321,6 +310,11 @@ export default function DetectionHistoryExplorer({
         </div>
       </form>
       
+      {((start && start < "2023-01-01") ||
+        (end && end > "2026-11-27")) && (
+        <p role="status">Some dates are outside our verified archive. Results may be incomplete.</p>
+      )}
+
       {state === "idle" && (
         <p>
           Select a region and date range to search historical fire records.
@@ -480,6 +474,13 @@ export default function DetectionHistoryExplorer({
           </p>
         </>
       )}
+      <details>
+        <summary>About this data</summary>
+        <p>NASA FIRMS archive: 2023–2025. Standard Processing: January–August 2026.
+          Near Real-Time: September 2026 onwards (last verified November 27).</p>
+        <p>Coverage varies by location and date. Recent observations may be revised.
+          Community reports have separate coverage. All dates use UTC.</p>
+      </details>
     </section>
   );
 }
