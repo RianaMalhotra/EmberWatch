@@ -7,7 +7,7 @@
 
 *ECE444 Software Engineering · University of Toronto · Team Ash Detectives*
 
-[**🌐 Launch Live App**](https://ember-watch-xi.vercel.app/) · [**🗺️ Explore the Project Board**](https://github.com/users/RianaMalhotra/projects/1) · [**📋 User Stories**](docs/requirements.md) · [**🎬 Demo Guide**](docs/final-demo-handoff.md)
+[**🌐 Launch Live App**](https://ember-watch-xi.vercel.app/) · [**🗺️ Explore the Project Board**](https://github.com/users/RianaMalhotra/projects/1) · [**📋 User Stories**](docs/requirements.md) · [**🎬 Final Demo & Handoff**](docs/final-demo-handoff.md)
 
 ![EmberWatch homepage](docs/homepage.webp)
 
