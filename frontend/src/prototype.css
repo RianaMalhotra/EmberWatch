@@ -2196,8 +2196,8 @@
 
 /* 1. Overall sidebar: scroll between Find a Place and Area Assessment */
 .ew-explore-page:not(.ew-page-hidden) .ew-map-side-window {
-  height: clamp(520px, 880px, 900px) !important;
-  max-height: clamp(520px, 880px, 900px) !important;
+  height: clamp(520px, 76dvh, 880px) !important;
+  max-height: clamp(520px, 76dvh, 880px) !important;
   min-height: 0;
   overflow-x: hidden !important;
   overflow-y: auto !important;
@@ -2432,4 +2432,25 @@
 
 .ew-map-legend-panel .ew-legend-disclosure > [aria-label="Map legend"] {
   padding-top: 4px !important;
+}
+
+/* Keep Explore map dominant and align the independently scrolling sidebar. */
+@media (min-width: 801px) {
+  .ew-explore-page:not(.ew-page-hidden) .ew-workspace.ew-map-first {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 32%) !important;
+  }
+  .ew-explore-page:not(.ew-page-hidden) .ew-map-first > .ew-map-column {
+    height: clamp(560px, 82dvh, 900px) !important;
+    box-sizing: border-box;
+  }
+  .ew-explore-page:not(.ew-page-hidden) .ew-map-first > .ew-map-side-window {
+    height: clamp(560px, 82dvh, 900px) !important;
+    max-height: clamp(560px, 82dvh, 900px) !important;
+  }
+}
+@media (max-width: 800px) {
+  .ew-explore-page:not(.ew-page-hidden) .ew-map-first > .ew-map-side-window {
+    height: auto !important;
+    max-height: 70dvh !important;
+  }
 }
