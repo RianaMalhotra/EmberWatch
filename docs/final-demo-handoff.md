@@ -136,7 +136,7 @@ Record actual outcomes as Pass, Fail, or Not run; attach dated screenshots or re
 All eight demo steps were confirmed as passed by the team on
 November 30, 2026.
 
-**Demo walkthrough recording:** [Watch the full EmberWatch demonstration](VIDEO_URL)
+**Demo walkthrough recording:** [Watch the full EmberWatch demonstration](https://drive.google.com/file/d/1b1S5S2grlLInoEdqOFcxHY7ExbXkVLNI/view?usp=sharing)
 
 The recording will serve as consolidated visual evidence of the
 final application walkthrough.
