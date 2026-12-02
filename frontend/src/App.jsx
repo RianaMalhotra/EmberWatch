@@ -690,7 +690,7 @@ function AppContent() {
       )}
 
       <DataFreshness areas={riskAreas} detections={detectionResult?.detections} />
-      <div className="ew-data-notes"><button type="button" className="ew-data-notes-toggle" aria-expanded={showDataNotes} onClick={() => setShowDataNotes((open) => !open)}>{showDataNotes ? "Hide Data Details −" : "Data Dates & Details +"}</button>{showDataNotes && <div className="ew-data-notes-content"><p>Satellite detections and risk scores are separate measurements. Satellite observations come from NASA FIRMS; weather inputs come from Open-Meteo. Review timestamps and data warnings above before interpreting the map.</p></div>}</div>
+      <div className="ew-data-notes"><button type="button" className="ew-data-notes-toggle" aria-expanded={showDataNotes} onClick={() => setShowDataNotes((open) => !open)}>{showDataNotes ? "Hide data details −" : "Data dates & details +"}</button>{showDataNotes && <div className="ew-data-notes-content"><p>Satellite detections and risk scores are separate measurements. Satellite observations come from NASA FIRMS; weather inputs come from Open-Meteo. Review timestamps and data warnings above before interpreting the map.</p></div>}</div>
 
       {showDataNotes && detectionResult && !detectionLoading && (
         <div className="ew-data-summary" role="status">
@@ -710,7 +710,7 @@ function AppContent() {
       {/* #49: a rendering error in the map or details panel is contained here, so the
           status messages, search and Report a fire stay usable. */}
       <ErrorBoundary label="map and details" resetKeys={[riskAreas, detectionResult]}>
-      <details className="ew-quick-guide-disclosure" open={!window.matchMedia?.("(max-width: 800px)").matches}><summary>Quick Map Guide · 4 steps</summary><section className="ew-quick-guide" aria-label="Quick map guide"><div><strong>1. Find a location</strong><span>Search a Canadian city or browse monitored areas.</span><button type="button" onClick={() => { setSearchExpanded(true); requestAnimationFrame(() => document.getElementById("ew-area-search")?.focus()); }}>Find a Place</button></div><div><strong>2. Read the map</strong><span>Colored circles show modeled risk; flame icons show satellite heat observations, not confirmed fires.</span><button type="button" onClick={() => { setLegendOpen(true); requestAnimationFrame(() => document.querySelector(".ew-legend-disclosure summary")?.focus()); }}>Show Map Legend</button></div><div>
+      <details className="ew-quick-guide-disclosure" open={!window.matchMedia?.("(max-width: 800px)").matches}><summary>Quick Map Guide · 4 steps</summary><section className="ew-quick-guide" aria-label="Quick map guide"><div><strong>1. Find a location</strong><span>Search a Canadian city or browse monitored areas.</span><button type="button" onClick={() => { setSearchExpanded(true); requestAnimationFrame(() => document.getElementById("ew-area-search")?.focus()); }}>Find a place</button></div><div><strong>2. Read the map</strong><span>Colored circles show modeled risk; flame icons show satellite heat observations, not confirmed fires.</span><button type="button" onClick={() => { setLegendOpen(true); requestAnimationFrame(() => document.querySelector(".ew-legend-disclosure summary")?.focus()); }}>Show Map Legend</button></div><div>
   <strong>3. Filter the map</strong>
   <span>Use the filters to narrow results by region, date, and risk level.</span>
   <button type="button" onClick={() => { setMapControlsOpen(true); requestAnimationFrame(() => document.querySelector(".ew-legend-disclosure summary")?.focus()); }}>Show Filters</button>
@@ -718,7 +718,7 @@ function AppContent() {
 <div>
   <strong>4. Understand the score</strong>
   <span>Risk is a model score out of 100, not the probability of a wildfire.</span>
-  <button type="button" onClick={() => navigateTo("learn")}>Understand Risk</button>
+  <button type="button" onClick={() => navigateTo("learn")}>Understand risk</button>
 </div></section></details><div className="ew-workspace ew-map-first">
         <div className="ew-ember-field" aria-hidden="true"><i /><i /><i /><i /><i /><i /><i /><i /></div>
         <div className="ew-map-column"><div className="ew-map-title"><span className="ew-map-title-dot" /> MAP <span className="ew-map-title-caption">Explore locations and satellite observations</span></div><div className="ew-map-frame">
@@ -832,7 +832,7 @@ function AppContent() {
               <summary onClick={(event) => {
                 event.preventDefault();
                 setLegendOpen((open) => !open);
-              }}>Map Legend</summary>
+              }}>Map legend</summary>
               <RiskLegend />
               {mapLayer !== "risk" && showHeatmap && (
                 <div className="ew-heat-legend">
@@ -906,7 +906,7 @@ function AppContent() {
             </>
           ) : (
             <>
-              <div className="ew-detail-heading"><div><span className="ew-overline">AREA ASSESSMENT</span><h2>{selectedArea.name ?? `Area ${selectedArea.id}`}</h2></div><button type="button" className="ew-back-button" onClick={() => {   setSelectedArea(null); setShowFullDetails(false); setSearchExpanded(true); setView("dashboard"); }}>← Back</button></div>
+              <div className="ew-detail-heading"><div><span className="ew-overline">AREA ASSESSMENT</span><h2>{selectedArea.name ?? `Area ${selectedArea.id}`}</h2></div><button type="button" className="ew-back-button" onClick={() => {   setSelectedArea(null); setShowFullDetails(false); setSearchExpanded(true); setView("dashboard"); }}>Clear selection</button></div>
 
               <div className="ew-selection-actions"><button type="button" onClick={() => navigateTo("forecast")}>Explore available forecasts →</button><button type="button" onClick={() => navigateTo("lab")}>Compare areas →</button></div>
               <p className="ew-selection-disclaimer">Risk estimates are experimental. Satellite hotspots are observations, not confirmed fires or official emergency alerts.</p>
